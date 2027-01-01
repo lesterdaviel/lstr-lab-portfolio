@@ -48,6 +48,27 @@ await Promise.all(widths.map((width) => check(`${width}px: ${pages.length + 1} p
   assert.deepEqual(problems, []);
 })));
 
+await check('Orden, contador y ciclo de proyectos; el simulador de Dota 2 nunca se carga desde el portfolio', async () => {
+  const order = ['cold-culture', 'lifesim', 'fuencarral', 'footdistrict', 'shakedablockkk', 'dota-2-career-simulator', 'virtual-hq'];
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const foreign = [];
+  page.on('request', (r) => r.url().startsWith('http') && !r.url().startsWith(root) && foreign.push(r.url()));
+  const slugs = () => page.$$eval('.card a', (all) => all.map((a) => a.pathname.split('/').at(-2)));
+  for (const lang of ['', 'es/']) {
+    await page.goto(url(lang));
+    assert.deepEqual(await slugs(), order);
+    assert.match(await page.textContent('#work .section-head'), /01–07/);
+    for (const [i, slug] of order.entries()) {
+      await page.goto(url(`${lang}work/${slug}/`), { waitUntil: 'networkidle' });
+      assert.deepEqual(await slugs(), [order[(i + 1) % order.length]]);
+      assert.equal(await page.locator('iframe, object, embed').count(), 0);
+    }
+  }
+  assert.deepEqual(foreign, []);
+  await ctx.close();
+});
+
 // 2. Enlaces
 await check(`${links.size} enlaces y archivos internos responden`, async () => {
   const bad = (await Promise.all([...links].map(async (l) => [(await fetch(l)).status, l]))).filter(([s]) => s !== 200);

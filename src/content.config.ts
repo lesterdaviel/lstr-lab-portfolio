@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const topics = z.array(z.object({ title: z.string(), body: z.string() })).default([]);
+
 const text = z.object({
   category: z.string(),
   status: z.string(),
@@ -11,6 +13,9 @@ const text = z.object({
   role: z.array(z.string()),
   challenge: z.array(z.string()),
   direction: z.array(z.string()),
+  /** Secciones opcionales: sistemas del juego y decisiones técnicas. */
+  systems: topics,
+  decisions: topics,
   process: z.array(z.string()),
   features: z.object({
     implemented: z.array(z.string()).default([]),
@@ -21,6 +26,8 @@ const text = z.object({
   outcome: z.array(z.string()),
   /** Aviso bajo la imagen principal (imágenes provisionales, por ejemplo). */
   notice: z.string().optional(),
+  /** Rótulos propios de esta ficha; los demás salen de src/i18n/ui.ts. `back` añade el enlace al listado. */
+  labels: z.object({ overview: z.string(), performance: z.string(), outcome: z.string(), demo: z.string(), repo: z.string(), back: z.string(), planned: z.string() }).partial().default({}),
 });
 
 const projects = defineCollection({
@@ -30,6 +37,8 @@ const projects = defineCollection({
     return z.object({
       order: z.number().int(),
       name: z.string(),
+      /** Titular en varias líneas cuando el nombre es largo. */
+      headline: z.array(z.string()).optional(),
       year: z.string(),
       layout: z.enum(['full', 'half']),
       /** true = concepto sin desarrollo publicado: se etiqueta como CONCEPT en la portada. */
@@ -37,6 +46,8 @@ const projects = defineCollection({
       cover: picture,
       /** Recorte panorámico opcional para la portada en escritorio. */
       coverWide: image().optional(),
+      /** Recorte propio en móvil (4:3), para la portada y la ficha. */
+      coverSmall: image().optional(),
       gallery: z.array(picture).default([]),
       video: z
         .object({ src: z.string(), poster: image(), width: z.number(), height: z.number(), en: z.string(), es: z.string() })

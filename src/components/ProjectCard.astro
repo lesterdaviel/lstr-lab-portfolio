@@ -8,10 +8,10 @@ interface Props { project: CollectionEntry<'projects'>; lang: Lang; priority?: b
   /** Fuerza el formato panorámico (enlace al siguiente proyecto). */
   wide?: boolean }
 const { project, lang, priority, wide } = Astro.props;
-const { order, name, layout, cover, coverWide, concept } = project.data;
+const { order, name, layout, cover, coverWide, coverSmall, concept } = project.data;
 const full = wide || layout === 'full';
 // Proporciones medidas en la referencia (contenido de 975 px).
-const ratio = wide ? 2.1 : { 1: 975 / 282, 2: 484 / 240, 3: 484 / 240, 4: 484 / 231, 5: 484 / 231, 6: 975 / 183 }[order] ?? (full ? 975 / 282 : 2);
+const ratio = wide ? 2.1 : { 1: 975 / 282, 2: 484 / 240, 3: 484 / 240, 4: 484 / 231, 5: 484 / 231, 6: 975 / 292, 7: 975 / 183 }[order] ?? (full ? 975 / 282 : 2);
 ---
 <article class:list={['card', full && 'full']} data-reveal>
   <a href={href(lang, `work/${project.id}/`)}>
@@ -22,7 +22,7 @@ const ratio = wide ? 2.1 : { 1: 975 / 282, 2: 484 / 240, 3: 484 / 240, 4: 484 / 
         ratio={ratio}
         widths={full ? [800, 1200, 1600, 2000, 2400] : [480, 720, 960, 1280]}
         sizes={full ? '95vw' : '47vw'}
-        small={{ src: cover.src, ratio: full ? 4 / 3 : 3 / 2 }}
+        small={{ src: coverSmall ?? cover.src, ratio: full ? 4 / 3 : 3 / 2 }}
         priority={priority}
       />
     </div>

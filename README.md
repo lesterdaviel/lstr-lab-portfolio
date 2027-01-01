@@ -37,9 +37,9 @@ npm test          # functional checks over dist/ (needs Google Chrome)
 
 **Editar un proyecto.** Abre su archivo en `src/content/projects/`. Cada texto está en `en:` y en `es:`. Si falta un campo o la descripción (`summary`) supera 160 caracteres, `npm run build` avisa de cuál.
 
-**Añadir un proyecto.** Copia un archivo `.yaml`, cambia `order`, `name` y los textos, y pon sus imágenes en `src/assets/work/<proyecto>/`. El nombre del archivo es su dirección: `mi-proyecto.yaml` → `/work/mi-proyecto/`. La portada, el menú de siguiente proyecto y el mapa del sitio se actualizan solos. `layout: full` ocupa todo el ancho y `half`, la mitad.
+**Añadir un proyecto.** Copia un archivo `.yaml`, cambia `order`, `name` y los textos, y pon sus imágenes en `src/assets/work/<proyecto>/`. El nombre del archivo es su dirección: `mi-proyecto.yaml` → `/work/mi-proyecto/`. La portada, el menú de siguiente proyecto y el mapa del sitio se actualizan solos. `layout: full` ocupa todo el ancho y `half`, la mitad. Son opcionales `headline` (titular en varias líneas), `systems` y `decisions` (secciones con temas titulados) y `labels` (rótulos propios de la ficha).
 
-**Cambiar imágenes.** Sustituye el archivo conservando el nombre o cambia la ruta en el `.yaml`. Conviene un WebP o PNG de 2400 px de ancho. `coverWide` es el recorte panorámico opcional de la portada en escritorio.
+**Cambiar imágenes.** Sustituye el archivo conservando el nombre o cambia la ruta en el `.yaml`. Conviene un WebP o PNG de 2400 px de ancho. `coverWide` es el recorte panorámico opcional de la portada en escritorio y `coverSmall`, el de móvil (4:3).
 
 **SHAKEDABLOCKKK.** Su imagen es provisional y la web lo indica. Cuando haya material real: cambia `cover.src`, borra los dos campos `notice` y quita `concept: true`.
 
@@ -61,9 +61,11 @@ Lighthouse 13, local production build, 1 January 2027, on a desktop computer tha
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | Transfer |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Home, mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 | 227 KB |
+| Home, mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 | 244 KB |
 | Home, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 187 KB |
 | LIFE//SIM, mobile | 100 | 100 | 100 | 100 | 1.6 s | 0 | 288 KB |
+| DOTA 2 CAREER SIMULATOR, mobile | 100 | 100 | 100 | 100 | 0.9 s | 0 | 56 KB |
+| DOTA 2 CAREER SIMULATOR, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 104 KB |
 | Virtual HQ, mobile | 99 | 100 | 100 | 100 | 1.6 s | 0 | 265 KB |
 | Fuencarral, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 200 KB |
 

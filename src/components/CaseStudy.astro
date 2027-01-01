@@ -1,18 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { ui, type Lang } from '../i18n/ui';
+import { href, ui, type Lang } from '../i18n/ui';
 import Arrow from './Arrow.astro';
 import Headline from './Headline.astro';
 import Pic from './Pic.astro';
 import ProjectCard from './ProjectCard.astro';
 import ProjectGallery from './ProjectGallery.astro';
+import Topics from './Topics.astro';
 import VideoPlayer from './VideoPlayer.astro';
 
 interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'>; lang: Lang }
 const { project, next, lang } = Astro.props;
-const { name, year, cover, gallery, video, technologies, links, credits } = project.data;
+const { name, headline = [name], year, cover, coverSmall, gallery, video, technologies, links, credits } = project.data;
 const text = project.data[lang];
-const t = ui[lang].project;
+const t = { ...ui[lang].project, ...text.labels };
 const newTab = ui[lang].contact.newTab;
 
 const before = [[t.overview, text.overview], [t.role, text.role], [t.challenge, text.challenge], [t.direction, text.direction]] as const;
@@ -20,7 +21,7 @@ const states = (['implemented', 'experimental', 'planned'] as const).filter((s) 
 const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) => url);
 ---
 <article class="case">
-  <h1 class="display" style={`--chars:${name.length}`}><Headline lines={[name]} /></h1>
+  <h1 class="display" style={`--chars:${Math.max(...headline.map((l) => l.length))}`}><Headline lines={headline} /></h1>
 
   <dl class="facts cols">
     <div><dt>{t.category}</dt><dd>{text.category}</dd></div>
@@ -35,8 +36,8 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
   </dl>
 
   <figure class="case-cover">
-    <div class="frame" style={`--ratio:${16 / 9};view-transition-name:work-${project.id}`}>
-      <Pic src={cover.src} alt={cover[lang]} ratio={16 / 9} widths={[480, 800, 1200, 1600, 2000, 2400]} sizes="95vw" priority />
+    <div class="frame" style={`--ratio:${16 / 9};${coverSmall ? `--small:${4 / 3};` : ''}view-transition-name:work-${project.id}`}>
+      <Pic src={cover.src} alt={cover[lang]} ratio={16 / 9} widths={[480, 800, 1200, 1600, 2000, 2400]} sizes="95vw" small={coverSmall && { src: coverSmall, ratio: 4 / 3 }} priority />
     </div>
     {text.notice && <figcaption>{text.notice}</figcaption>}
   </figure>
@@ -48,10 +49,14 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
     </section>
   ))}
 
+  <Topics title={t.systems} items={text.systems} />
+
   <section class="row cols">
     <h2>{t.process}</h2>
     <ol class="steps">{text.process.map((step) => <li>{step}</li>)}</ol>
   </section>
+
+  <Topics title={t.decisions} items={text.decisions} />
 
   <section class="row cols">
     <h2>{t.technologies}</h2>
@@ -87,6 +92,7 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
         {external.map(([label, url]) => (
           <li><a href={url} target="_blank" rel="noopener"><span class="label">{label}<span class="sr"> ({newTab})</span></span><Arrow /></a></li>
         ))}
+        {text.labels.back && <li><a href={href(lang, '#work')}><span class="label">{text.labels.back}</span><Arrow to="left" /></a></li>}
       </ul>
     </section>
   )}

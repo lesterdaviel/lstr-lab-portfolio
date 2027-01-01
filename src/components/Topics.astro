@@ -1,0 +1,11 @@
+---
+/** Sección de ficha con temas titulados (sistemas, decisiones). No aparece si no hay contenido. */
+interface Props { title: string; items: { title: string; body: string }[] }
+const { title, items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="row cols">
+    <h2>{title}</h2>
+    <dl class="states topics">{items.map((item) => <div><dt>{item.title}</dt><dd>{item.body}</dd></div>)}</dl>
+  </section>
+)}
