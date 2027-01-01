@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
 import Arrow from './Arrow.astro';
+import Headline from './Headline.astro';
 import Pic from './Pic.astro';
 import ProjectCard from './ProjectCard.astro';
 import ProjectGallery from './ProjectGallery.astro';
@@ -19,9 +20,9 @@ const states = (['implemented', 'experimental', 'planned'] as const).filter((s) 
 const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) => url);
 ---
 <article class="case">
-  <h1 class="display fit" style={`--chars:${name.length}`}>{name}</h1>
+  <h1 class="display" style={`--chars:${name.length}`}><Headline lines={[name]} /></h1>
 
-  <dl class="facts">
+  <dl class="facts cols">
     <div><dt>{t.category}</dt><dd>{text.category}</dd></div>
     <div><dt>{t.status}</dt><dd>{text.status}</dd></div>
     <div><dt>{t.year}</dt><dd>{year}</dd></div>
@@ -41,23 +42,23 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
   </figure>
 
   {before.map(([title, body]) => (
-    <section class="row">
+    <section class="row cols">
       <h2>{title}</h2>
       <div class="prose">{body.map((p) => <p>{p}</p>)}</div>
     </section>
   ))}
 
-  <section class="row">
+  <section class="row cols">
     <h2>{t.process}</h2>
     <ol class="steps">{text.process.map((step) => <li>{step}</li>)}</ol>
   </section>
 
-  <section class="row">
+  <section class="row cols">
     <h2>{t.technologies}</h2>
     <ul class="tech">{(technologies.length ? technologies : [t.undecided]).map((x) => <li>{x}</li>)}</ul>
   </section>
 
-  <section class="row">
+  <section class="row cols">
     <h2>{t.features}</h2>
     <div class="states">
       {states.map((s) => (
@@ -70,7 +71,7 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
   </section>
 
   {[[t.performance, text.performance], [t.outcome, text.outcome]].map(([title, body]) => (
-    <section class="row">
+    <section class="row cols">
       <h2>{title}</h2>
       <div class="prose">{(body as string[]).map((p) => <p>{p}</p>)}</div>
     </section>
@@ -80,18 +81,18 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
   {gallery.length > 0 && <ProjectGallery items={gallery} lang={lang} />}
 
   {external.length > 0 && (
-    <section class="row">
+    <section class="row cols">
       <h2>{t.links}</h2>
       <ul class="links">
         {external.map(([label, url]) => (
-          <li><a href={url} target="_blank" rel="noopener">{label} <span class="sr">({newTab})</span><Arrow /></a></li>
+          <li><a href={url} target="_blank" rel="noopener"><span class="label">{label}<span class="sr"> ({newTab})</span></span><Arrow /></a></li>
         ))}
       </ul>
     </section>
   )}
 
   {credits && (
-    <section class="row">
+    <section class="row cols">
       <h2>{t.credits}</h2>
       <p class="credits">{credits[lang]}</p>
     </section>
@@ -101,7 +102,6 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
 <section class="section next" aria-labelledby="next-title">
   <div class="section-head">
     <h2 id="next-title">{t.next}</h2>
-    <p>{String(next.data.order).padStart(2, '0')}</p>
   </div>
   <ProjectCard project={next} lang={lang} wide />
 </section>

@@ -33,10 +33,10 @@ const en = {
       'Fashion & Retail Innovation',
     ],
     body: [
-      "I'm Lester, a Madrid-based creative technologist exploring the intersection of fashion, retail, artificial intelligence and interactive development.",
+      "I’m Lester, a Madrid-based creative technologist exploring the intersection of fashion, retail, artificial intelligence and interactive development.",
       'Through LSTR LAB, my independent creative laboratory, I develop digital experiences, immersive environments and simulation systems.',
       'My background in physical retail at Decathlon, combined with my education in Fashion and Luxury Marketing and Communication at Vogue College and my training in web development, shapes how I approach digital products.',
-      "I'm particularly interested in connecting creative technology with real consumer experiences and business opportunities.",
+      "I’m particularly interested in connecting creative technology with real consumer experiences and business opportunities.",
       'Currently available for junior roles, freelance projects and creative collaborations.',
     ],
     applied: 'Applied in the projects',
@@ -46,7 +46,7 @@ const en = {
   },
   contact: {
     title: 'Contact',
-    headline: ["Let's build", 'something.'],
+    headline: ["Let’s build", 'something.'],
     place: 'Madrid / Remote',
     download: 'Download CV',
     newTab: 'opens in a new tab',

@@ -1,0 +1,13 @@
+---
+import { edges, pairs } from '../data/kerning';
+/** Titular en Archivo 900 con kerning óptico por pares. El texto queda intacto para buscadores y lectores de pantalla. */
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+const vars = ([a, b]: [number, number]) => `--wide:${a / 1000};--slim:${b / 1000}`;
+const esc = (c: string) => c.replace('&', '&amp;').replace('<', '&lt;');
+const kern = (line: string) => [...line].map((c, i, all) => {
+  const pair = pairs[(c + (all[i + 1] ?? '')).toUpperCase()];
+  return pair ? `<span class="k" style="${vars(pair)}">${esc(c)}</span>` : esc(c);
+}).join('');
+---
+{lines.map((line) => <Fragment><span class="line" style={vars(edges[line[0].toUpperCase()] ?? [0, 0])} set:html={kern(line)} />{' '}</Fragment>)}

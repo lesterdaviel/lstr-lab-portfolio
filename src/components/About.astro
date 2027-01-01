@@ -7,26 +7,28 @@ const t = ui[lang].about;
 const groups = [[t.applied, capabilities.applied], [t.background, capabilities.background], [t.learning, capabilities.learning]] as const;
 ---
 <section id="about" class="section about" aria-labelledby="about-title">
-  <div class="section-head">
+  <div class="section-head cols">
     <h2 id="about-title">{t.title}</h2>
     <p>{t.place}</p>
   </div>
+  <div class="cols">
   <ul class="positioning">
     {t.positioning.map((line) => <li>{line}</li>)}
   </ul>
   <div class="about-body">
     {t.body.map((p) => <p>{p}</p>)}
   </div>
-  <div class="capabilities">
+  </div>
+  <div class="capabilities cols">
     {groups.map(([title, items]) => (
       <div>
         <h3>{title}</h3>
         <ul>{items.map((c) => <li>{c[lang]}</li>)}</ul>
       </div>
     ))}
-  </div>
-  <div class="toolbox">
-    <h3>{t.tools}</h3>
-    <p>{tools.join(', ')}</p>
+    <div>
+      <h3>{t.tools}</h3>
+      <p>{tools.join(', ')}</p>
+    </div>
   </div>
 </section>

@@ -1,15 +1,16 @@
 ---
 import Arrow from '../components/Arrow.astro';
+import Headline from '../components/Headline.astro';
 import { href, langs, ui } from '../i18n/ui';
 import Base from '../layouts/Base.astro';
 const t = ui.en.notFound;
 ---
 <Base lang="en" path="" title={`${t.title} — LSTR LAB`} description={t.body} noindex>
-  <section class="hero">
-    <h1 class="display">{t.headline.map((line) => <Fragment><span>{line}</span>{' '}</Fragment>)}</h1>
-    <div class="hero-foot">
-      <div>{langs.map((l) => <p lang={l}>{ui[l].notFound.body}</p>)}</div>
-      <ul class="links">{langs.map((l) => <li lang={l}><a href={href(l)}>{ui[l].notFound.home} <Arrow /></a></li>)}</ul>
+  <section class="hero lost">
+    <h1 class="display"><Headline lines={t.headline} /></h1>
+    <div class="hero-foot cols">
+      <div class="lost-text">{langs.map((l) => <p lang={l}>{ui[l].notFound.body}</p>)}</div>
+      <ul class="links">{langs.map((l) => <li lang={l}><a href={href(l)}><span class="label">{ui[l].notFound.home}</span> <Arrow /></a></li>)}</ul>
     </div>
   </section>
 </Base>

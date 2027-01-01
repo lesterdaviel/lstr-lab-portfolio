@@ -20,7 +20,7 @@ const links = new Set();
 const external = new Set();
 
 // 1. Todas las páginas a todos los anchos
-const widths = [320, 375, 390, 430, 768, 1024, 1440, 1920];
+const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
 await Promise.all(widths.map((width) => check(`${width}px: ${pages.length + 1} páginas sin desbordes, recortes ni errores`, async () => {
   const mobile = width < 600;
   const ctx = await browser.newContext({ viewport: { width, height: mobile ? 800 : 900 }, isMobile: mobile, hasTouch: mobile });
@@ -125,14 +125,14 @@ await Promise.all([
     assert.equal(await page.locator('.reveal').count(), 0);
     assert.equal(await page.locator('.frame img').first().evaluate((e) => getComputedStyle(e).transitionDuration), '0s');
   }),
-  check('Hover: zoom máximo 1.035 y flecha', async () => {
+  check('Hover: zoom máximo 1.025 y flecha', async () => {
     const page = await open();
     const card = page.locator('.card a').first();
     assert.equal(await card.locator('.arrow').evaluate((e) => getComputedStyle(e).opacity), '0');
     await card.hover();
     await page.waitForTimeout(700);
     const s = +(await card.locator('img').evaluate((e) => getComputedStyle(e).scale));
-    assert.ok(s > 1 && s <= 1.035, `escala ${s}`);
+    assert.ok(s > 1 && s <= 1.025, `escala ${s}`);
     assert.equal(await card.locator('.arrow').evaluate((e) => getComputedStyle(e).opacity), '1');
   }),
   check('El vídeo no se descarga hasta pulsar play', async () => {

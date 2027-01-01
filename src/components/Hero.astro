@@ -1,12 +1,13 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
+import Headline from './Headline.astro';
 interface Props { lang: Lang }
 const t = ui[Astro.props.lang];
 ---
 <section class="hero">
-  <h1 class="display" lang="en"><span>Creativity</span> <span>meets</span> <span>technology.</span></h1>
-  <div class="hero-foot">
+  <h1 class="display" lang="en"><Headline lines={['Creativity', 'meets', 'technology.']} /></h1>
+  <div class="hero-foot cols">
     <p class="lead">{t.lead}</p>
-    <p class="avail">{t.available}<br />{t.where}</p>
+    <p class="avail"><span class="strong">{t.available}</span> <span>{t.where}</span></p>
   </div>
 </section>

@@ -5,7 +5,7 @@ import Arrow from './Arrow.astro';
 interface Props { lang: Lang }
 const t = ui[Astro.props.lang].footer;
 ---
-<footer class="footer">
+<footer class="footer cols">
   <p>© {site.year} {site.brand}</p>
   <p class="note">{t.note}</p>
   <a class="hit" href="#top">{t.top} <Arrow to="up" /></a>

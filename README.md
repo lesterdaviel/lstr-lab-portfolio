@@ -71,4 +71,4 @@ INP needs real visits, so it is not listed; total blocking time in these runs wa
 
 ## Credits
 
-Typefaces: [Work Sans](https://github.com/weiweihuanghuang/Work-Sans) and [Inter Tight](https://github.com/rsms/inter), SIL Open Font License 1.1 (licences in `src/assets/fonts/`). Each project page lists its own sources. The brands shown belong to their owners and have no relationship with LSTR LAB.
+Typefaces: [Archivo](https://github.com/Omnibus-Type/Archivo) for headlines and logotype, [Inter Tight](https://github.com/rsms/inter) for everything else, SIL Open Font License 1.1 (licences in `src/assets/fonts/`). Headline letter pairs are kerned by hand in `src/data/kerning.ts`. Each project page lists its own sources. The brands shown belong to their owners and have no relationship with LSTR LAB.

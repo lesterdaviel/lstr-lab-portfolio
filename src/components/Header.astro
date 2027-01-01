@@ -13,11 +13,11 @@ const { lang, path } = Astro.props;
 const t = ui[lang];
 ---
 <header class="header">
-  <div class="bar">
-    <a class="brand" href={href(lang)}>{site.brand}</a>
+  <div class="bar cols">
+    <a class="brand" href={href(lang)}>{site.registered ? <Fragment>LSTR<sup>®</sup> LAB</Fragment> : site.brand}</a>
     <Navigation lang={lang} />
   </div>
-  <div class="meta">
+  <div class="meta cols">
     {path === ''
       ? <p>{t.place}</p>
       : <a class="hit" href={href(lang, '#work')}><Arrow to="left" /> {t.project.back}</a>}
