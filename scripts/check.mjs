@@ -148,6 +148,19 @@ await Promise.all([
     await page.waitForTimeout(500);
     assert.ok(hits.length > 0 && (await page.locator('video').evaluate((v) => v.currentTime > 0)));
   }),
+  check('La llegada de las fuentes no mueve la página en móvil', async () => {
+    const top = async (path, width, block) => {
+      const ctx = await browser.newContext({ viewport: { width, height: 823 }, isMobile: true, hasTouch: true });
+      const page = await ctx.newPage();
+      if (block) await page.route('**/*.woff2', (r) => r.abort());
+      await page.goto(root + path);
+      return page.evaluate(() => document.fonts.ready.then(() => document.querySelector('#work').getBoundingClientRect().top));
+    };
+    for (const path of ['', 'es/']) for (const width of [320, 412]) {
+      const move = Math.abs((await top(path, width, true)) - (await top(path, width, false)));
+      assert.ok(move <= 2, `${path || 'en'} ${width}px: se mueve ${move}px`);
+    }
+  }),
   check('Zonas táctiles de la cabecera ≥ 44 px de alto en móvil', async () => {
     const page = await open({ viewport: { width: 375, height: 800 }, isMobile: true, hasTouch: true });
     const small = await page.evaluate(() => [...document.querySelectorAll('.nav a, .brand, .tools a, .contact a, .footer a')].filter((a) => Math.max(a.offsetHeight, parseFloat(getComputedStyle(a, '::after').height) || 0) < 44).map((a) => a.textContent));

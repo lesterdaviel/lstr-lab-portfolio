@@ -11,11 +11,22 @@
   font-weight: 400 700;
   font-display: swap;
 }
-/* Arial con el ancho de Inter Tight: el cambio de fuente no mueve la página. */
+/* Fuentes del sistema con el ancho de las definitivas: al llegar la fuente, la página no se mueve. */
 @font-face {
   font-family: 'Inter Tight Fallback';
   src: local('Arial'), local('Liberation Sans'), local('Roboto');
   size-adjust: 96%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 90%;
+  unicode-range: U+20, U+41-5A;
+}
+@font-face {
+  font-family: 'Work Sans Fallback';
+  src: local('Arial Black'), local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Black');
+  size-adjust: 88%;
 }
 
 /* ---------- Medidas: 1u = 1 px en la referencia de 1024 px ---------- */
@@ -62,7 +73,7 @@ main:focus { outline: none; }
 .hit { display: inline-flex; align-items: center; gap: 0.4em; }
 
 .display {
-  font-family: 'Work Sans LSTR', 'Arial Black', Arial, sans-serif;
+  font-family: 'Work Sans LSTR', 'Work Sans Fallback', Arial, sans-serif;
   font-weight: 850;
   font-size: var(--display);
   line-height: 0.785;
@@ -70,7 +81,7 @@ main:focus { outline: none; }
   text-transform: uppercase;
   margin-left: -0.02em;
 }
-.display > span { display: block; }
+.display > span { display: block; white-space: nowrap; }
 /* Ajuste óptico de las tres líneas del titular, medido sobre la referencia */
 .hero .display > :nth-child(2) { letter-spacing: -0.056em; }
 .hero .display > :nth-child(3) { letter-spacing: -0.031em; }
@@ -123,7 +134,7 @@ main:focus { outline: none; }
 /* ---------- Perfil ---------- */
 .about, .contact, .next { border-top: 1px solid var(--rule); margin-top: calc(56 * var(--u)); }
 .positioning {
-  font: 850 clamp(1.75rem, 5.2vw, 6.25rem) / 0.92 'Work Sans LSTR', 'Arial Black', Arial, sans-serif;
+  font: 850 clamp(1.75rem, 5.2vw, 6.25rem) / 0.92 'Work Sans LSTR', 'Work Sans Fallback', Arial, sans-serif;
   letter-spacing: -0.045em;
   text-transform: uppercase;
   padding-block: calc(18 * var(--u)) calc(44 * var(--u));

@@ -2,6 +2,8 @@
 
 Professional portfolio of Lester, creative technologist in Madrid. Static, bilingual (EN/ES) and built with Astro, TypeScript and plain CSS. No client framework, no 3D, no trackers.
 
+**Live:** https://lesterdaviel.github.io/lstr-lab-portfolio/
+
 ![Home page on desktop](docs/home-desktop.jpg)
 
 <img src="docs/home-mobile.jpg" alt="Home page on a phone" width="260">
