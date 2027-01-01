@@ -1,0 +1,72 @@
+# LSTR LAB — Portfolio
+
+Professional portfolio of Lester, creative technologist in Madrid. Static, bilingual (EN/ES) and built with Astro, TypeScript and plain CSS. No client framework, no 3D, no trackers.
+
+![Home page on desktop](docs/home-desktop.jpg)
+
+<img src="docs/home-mobile.jpg" alt="Home page on a phone" width="260">
+
+## Run it
+
+Requires Node 22.23 or later.
+
+```bash
+npm install
+npm run dev       # development, http://localhost:4321/lstr-lab-portfolio/
+npm run build     # type check + production build in dist/
+npm run preview   # serves dist/
+npm test          # functional checks over dist/ (needs Google Chrome)
+```
+
+`npm test -- --external` also checks the links to demos and repositories.
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `src/content/projects/*.yaml` | One file per project, with its texts in both languages |
+| `src/data/site.ts` | Contact, CV, capabilities and tools |
+| `src/i18n/ui.ts` | Every other text of the interface |
+| `src/assets/work/` | Master images. AVIF, WebP and sizes are generated when building |
+| `src/components/`, `src/layouts/`, `src/pages/` | Interface |
+| `src/styles/global.css` | Design tokens and styles. `1u` equals 1 px of the 1024 px design reference |
+
+## Guía de mantenimiento
+
+**Editar un proyecto.** Abre su archivo en `src/content/projects/`. Cada texto está en `en:` y en `es:`. Si falta un campo o la descripción (`summary`) supera 160 caracteres, `npm run build` avisa de cuál.
+
+**Añadir un proyecto.** Copia un archivo `.yaml`, cambia `order`, `name` y los textos, y pon sus imágenes en `src/assets/work/<proyecto>/`. El nombre del archivo es su dirección: `mi-proyecto.yaml` → `/work/mi-proyecto/`. La portada, el menú de siguiente proyecto y el mapa del sitio se actualizan solos. `layout: full` ocupa todo el ancho y `half`, la mitad.
+
+**Cambiar imágenes.** Sustituye el archivo conservando el nombre o cambia la ruta en el `.yaml`. Conviene un WebP o PNG de 2400 px de ancho. `coverWide` es el recorte panorámico opcional de la portada en escritorio.
+
+**SHAKEDABLOCKKK.** Su imagen es provisional y la web lo indica. Cuando haya material real: cambia `cover.src`, borra los dos campos `notice` y quita `concept: true`.
+
+**Cambiar el CV.** Sustituye `public/cv/lester-gutierrez-cv.pdf`. Si cambias el nombre del archivo, actualiza `cv` en `src/data/site.ts`.
+
+**LinkedIn y correo.** Rellena `linkedin` o `email` en `src/data/site.ts`. Mientras estén vacíos, el enlace no aparece.
+
+**Vídeos.** Van en `public/video/` y se declaran en `video:` con su imagen de espera. Solo se descargan al pulsar reproducir.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. In the repository, set **Settings → Pages → Source** to **GitHub Actions**. The workflow passes the domain and base path to the build, so a different repository name or a custom domain needs no code changes. Anywhere else, define `SITE` and `BASE_PATH` when building.
+
+On a project site (`user.github.io/repository/`) search engines only read the `robots.txt` at the root of the domain, so submit `sitemap.xml` in Search Console. With a custom domain it works as is.
+
+## Measured results
+
+Lighthouse 13, local production build, 1 January 2027, on a desktop computer that was rendering another job at the time. Mobile figures use Lighthouse's simulated phone and slow 4G network, not a physical device.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | Transfer |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Home, mobile | 100 | 100 | 100 | 100 | 1.4 s | 0 | 227 KB |
+| Home, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 187 KB |
+| LIFE//SIM, mobile | 100 | 100 | 100 | 100 | 1.6 s | 0 | 288 KB |
+| Virtual HQ, mobile | 99 | 100 | 100 | 100 | 1.6 s | 0 | 265 KB |
+| Fuencarral, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 200 KB |
+
+INP needs real visits, so it is not listed; total blocking time in these runs was between 0 and 130 ms.
+
+## Credits
+
+Typefaces: [Work Sans](https://github.com/weiweihuanghuang/Work-Sans) and [Inter Tight](https://github.com/rsms/inter), SIL Open Font License 1.1 (licences in `src/assets/fonts/`). Each project page lists its own sources. The brands shown belong to their owners and have no relationship with LSTR LAB.
