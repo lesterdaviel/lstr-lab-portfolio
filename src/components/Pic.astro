@@ -2,6 +2,7 @@
 // <picture> AVIF + WebP con recorte propio en móvil. Las dimensiones van siempre explícitas (sin saltos de layout).
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import sharp from 'sharp';
 
 interface Props {
   src: ImageMetadata;
@@ -29,6 +30,9 @@ const smallSet = small && {
   avif: await make(small.src ?? src, small.ratio, smallWidths, 'avif'),
   webp: await make(small.src ?? src, small.ratio, smallWidths, 'webp'),
 };
+// Miniatura borrosa incrustada: la imagen nunca entra como un hueco vacío.
+const { fsPath } = src as ImageMetadata & { fsPath: string };
+const tiny = (await sharp(fsPath).resize(24).webp({ quality: 40 }).toBuffer()).toString('base64');
 const media = '(max-width: 599px)';
 ---
 <picture>
@@ -46,6 +50,7 @@ const media = '(max-width: 599px)';
     width={webp.attributes.width}
     height={webp.attributes.height}
     alt={alt}
+    style={`background:url(data:image/webp;base64,${tiny}) center/cover`}
     loading={priority ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : undefined}
     decoding={priority ? 'sync' : 'async'}

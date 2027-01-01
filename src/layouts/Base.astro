@@ -20,7 +20,7 @@ interface Props {
   jsonLd?: object;
   noindex?: boolean;
 }
-const { lang, path, title, description, image = asset('og.jpg'), imageAlt = ui[Astro.props.lang].title, type = 'website', jsonLd, noindex } = Astro.props;
+const { lang, path, title, description, image = asset(Astro.props.lang === 'es' ? 'og-es.jpg' : 'og.jpg'), imageAlt = ui[Astro.props.lang].title, type = 'website', jsonLd, noindex } = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const canonical = abs(href(lang, path));
 const other = href('es', path);
@@ -66,7 +66,7 @@ const other = href('es', path);
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
     <script is:inline type="speculationrules" set:html={JSON.stringify({
-      prefetch: [{ where: { href_matches: `${href('en')}*work/*` }, eagerness: 'moderate' }],
+      prerender: [{ where: { href_matches: `${href('en')}*work/*` }, eagerness: 'moderate' }],
     })} />
   </head>
   <body>

@@ -3,7 +3,7 @@
 export const site = {
   brand: 'LSTR LAB',
   registered: false, // ← true solo si LSTR está inscrita como marca: añade ® al logotipo
-  name: 'Lester',
+  name: 'Lester Gutiérrez',
   year: '2027',
   github: 'https://github.com/lesterdaviel',
   linkedin: '', // ← pegar aquí la URL real de LinkedIn

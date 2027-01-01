@@ -2,22 +2,23 @@ order: 7
 name: VIRTUAL HQ
 year: '2026'
 layout: full
+lab: true
+state: experimental
 cover:
-  src: ../../assets/work/virtual-hq/golden-hour.webp
-  en: 'The LSTR LAB virtual building at golden hour: stacked concrete slabs, glass floors, timber slats and planted terraces.'
-  es: 'El edificio virtual de LSTR LAB a la hora dorada: losas de hormigón apiladas, plantas de vidrio, lamas de madera y terrazas con vegetación.'
-coverWide: ../../assets/work/virtual-hq/golden-hour-wide.webp
+  src: ../../assets/work/virtual-hq/plaza.webp
+  en: 'The whole LSTR LAB virtual building seen from the square at golden hour, with warm light on the concrete and the trees.'
+  es: 'El edificio virtual de LSTR LAB entero, visto desde la plaza a la hora dorada, con luz cálida sobre el hormigón y los árboles.'
 gallery:
-  - src: ../../assets/work/virtual-hq/plaza.webp
-    en: 'The building from the square, with warm light on the concrete and the trees.'
-    es: 'El edificio desde la plaza, con luz cálida sobre el hormigón y los árboles.'
+  - src: ../../assets/work/virtual-hq/golden-hour.webp
+    en: 'Closer view: stacked concrete slabs, glass floors, timber slats and planted terraces.'
+    es: 'Vista más cercana: losas de hormigón apiladas, plantas de vidrio, lamas de madera y terrazas con vegetación.'
   - src: ../../assets/work/virtual-hq/morning.webp
     en: 'The same building under cool morning light.'
     es: 'El mismo edificio con luz fría de mañana.'
   - src: ../../assets/work/virtual-hq/street.webp
     en: 'Daytime view from street level.'
     es: 'Vista diurna desde el nivel de la calle.'
-technologies: [TypeScript, Next.js, React, Three.js, Tailwind CSS]
+technologies: [TypeScript, React, Three.js, Next.js, Tailwind CSS]
 links:
   demo: https://lester-portfolio-eight.vercel.app/?modo=3d
 credits:
@@ -25,7 +26,7 @@ credits:
   es: 'Personas: Microsoft Rocketbox, licencia MIT. Materiales y entornos: Poly Haven, CC0.'
 en:
   category: Experimental Architecture & Creative Development
-  status: Experimental, online
+  short: Concept, architecture and review
   summary: 'The LSTR LAB virtual building: five floors to explore in the browser, used to test architecture, light, navigation and performance.'
   overview:
     - 'Virtual HQ is the headquarters LSTR LAB does not have. A five-level building with a reception and a floor for each line of work, which you can look at from outside or walk through in first person.'
@@ -55,7 +56,7 @@ en:
     planned:
       - 'Testing the 3D version on physical phones'
   performance:
-    - 'Around 60 frames per second on a desktop with the balanced profile. The 3D version has not been tested on a physical phone.'
+    - 'Around 60 frames per second on a desktop with a dedicated graphics card and the balanced profile, measured by me. The 3D version has not been tested on a physical phone.'
     - 'People lose detail with distance, and the visitor can choose between three quality profiles.'
     - 'Phones receive the version without 3D automatically.'
   outcome:
@@ -63,7 +64,7 @@ en:
     - 'This website takes the opposite route: the work comes first, and the building is one more project.'
 es:
   category: Arquitectura experimental y desarrollo creativo
-  status: Experimental, en línea
+  short: Concepto, arquitectura y revisión
   summary: 'El edificio virtual de LSTR LAB: cinco plantas que se exploran en el navegador para probar arquitectura, luz, navegación y rendimiento.'
   overview:
     - 'Virtual HQ es la sede que LSTR LAB no tiene. Un edificio de cinco niveles con recepción y una planta para cada línea de trabajo, que se mira desde fuera o se recorre en primera persona.'
@@ -93,7 +94,7 @@ es:
     planned:
       - 'Probar la versión 3D en móviles físicos'
   performance:
-    - 'Alrededor de 60 fotogramas por segundo en escritorio con el perfil equilibrado. La versión 3D no se ha probado en un móvil físico.'
+    - 'Alrededor de 60 fps en escritorio con GPU dedicada y el perfil equilibrado, en mis propias medidas. La versión 3D no se ha probado en un móvil físico.'
     - 'Las personas pierden detalle con la distancia, y el visitante puede elegir entre tres perfiles de calidad.'
     - 'Los móviles reciben automáticamente la versión sin 3D.'
   outcome:

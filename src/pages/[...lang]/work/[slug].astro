@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import CaseStudy from '../../../components/CaseStudy.astro';
 import { site } from '../../../data/site';
-import { href, langs } from '../../../i18n/ui';
+import { href, langs, ui } from '../../../i18n/ui';
 import Base from '../../../layouts/Base.astro';
 
 export async function getStaticPaths() {
@@ -28,7 +28,7 @@ const jsonLd = {
   name,
   genre: text.category,
   description: text.summary,
-  creativeWorkStatus: text.status,
+  creativeWorkStatus: ui[lang].states[project.data.state],
   dateCreated: year,
   inLanguage: lang,
   url: abs(href(lang, path)),

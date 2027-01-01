@@ -1,7 +1,9 @@
-order: 4
+order: 2
 name: FOOTDISTRICT
 year: '2026'
 layout: half
+state: live
+seal: true
 cover:
   src: ../../assets/work/footdistrict/wall.webp
   en: 'Interior of the store model: a black wall of lit niches with sneakers, concrete plinths and a metal pyramid.'
@@ -21,7 +23,7 @@ links:
   demo: https://lesterdaviel.github.io/footdistrict-madrid-demo/
 en:
   category: Digital Fashion & Retail Experience
-  status: Unofficial study, live demo online
+  short: References, direction and visual correction
   summary: 'Unofficial 3D study of a sneaker store in Madrid. Architecture, materials, light and product, all written in code and served as one file.'
   overview:
     - 'An unofficial 3D study of the FOOTDISTRICT store at Calle de Valverde 35, in Madrid. It can be seen as a cut-away model, on a guided walk or on foot, and the sneakers can be examined one at a time.'
@@ -54,14 +56,14 @@ en:
       - 'More precise measurements of the interior'
   performance:
     - 'The whole piece is a single HTML file of about 1.3 MB, with no external images or models.'
-    - 'Measured on a desktop with an RX 6600 graphics card at 1080p: 3 to 4.4 milliseconds per frame, about 5.5 seconds for the first load and 2.1 on repeat visits.'
-    - '21 automated checks accompany each version. Mobile has only been checked through emulation.'
+    - 'On my desktop, with a dedicated graphics card (RX 6600) and at 1080p, the scene moves smoothly and the first load takes about 5.5 seconds. Other computers will give other results.'
+    - 'I run automated checks before each version. Mobile has only been checked through emulation.'
   outcome:
     - 'A public demo that opens from a link and needs nothing else.'
     - 'What I learned: working without photographs forces you to understand how a shop is built, because every shelf and every joint has to be described.'
 es:
   category: Moda digital y experiencia de retail
-  status: Estudio no oficial con demo pública
+  short: Referencias, dirección y corrección visual
   summary: 'Estudio 3D no oficial de una tienda de zapatillas en Madrid. Arquitectura, materiales, luz y producto, escritos en código y en un solo archivo.'
   overview:
     - 'Un estudio 3D no oficial de la tienda FOOTDISTRICT en la calle de Valverde 35, en Madrid. Se puede ver como maqueta abierta, en un recorrido guiado o a pie, y las zapatillas se pueden examinar una a una.'
@@ -94,8 +96,8 @@ es:
       - 'Medidas más precisas del interior'
   performance:
     - 'La pieza completa es un solo archivo HTML de unos 1,3 MB, sin imágenes ni modelos externos.'
-    - 'Medido en un ordenador con tarjeta gráfica RX 6600 a 1080p: entre 3 y 4,4 milisegundos por fotograma, unos 5,5 segundos en la primera carga y 2,1 en las siguientes.'
-    - '21 comprobaciones automáticas acompañan cada versión. En móvil solo se ha comprobado mediante emulación.'
+    - 'En mi ordenador de sobremesa, con tarjeta gráfica dedicada (RX 6600) y a 1080p, la escena se mueve con fluidez y la primera carga tarda unos 5,5 segundos. En otros equipos el resultado será distinto.'
+    - 'Paso comprobaciones automáticas antes de cada versión. En móvil solo se ha comprobado mediante emulación.'
   outcome:
     - 'Una demo pública que se abre desde un enlace y no necesita nada más.'
     - 'Lo que aprendí: trabajar sin fotografías obliga a entender cómo está construida una tienda, porque hay que describir cada balda y cada junta.'

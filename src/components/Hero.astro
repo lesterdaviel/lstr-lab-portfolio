@@ -1,13 +1,22 @@
 ---
-import { ui, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import { asset, ui, type Lang } from '../i18n/ui';
+import Arrow from './Arrow.astro';
 import Headline from './Headline.astro';
 interface Props { lang: Lang }
 const t = ui[Astro.props.lang];
 ---
 <section class="hero">
-  <h1 class="display" lang="en"><Headline lines={['Creativity', 'meets', 'technology.']} /></h1>
+  <h1 class="display name-title"><Headline lines={site.name.split(' ')} /></h1>
   <div class="hero-foot cols">
-    <p class="lead">{t.lead}</p>
-    <p class="avail"><span class="strong">{t.available}</span> <span>{t.where}</span></p>
+    <div class="pitch">
+      <p class="tagline">{t.tagline}</p>
+      <p>{t.seeking}</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="#work">{t.viewWork}</a>
+      {site.cv && <a class="btn" href={asset(site.cv)} download>{t.contact.download} <Arrow to="down" /></a>}
+      <a class="btn" href="#contact">{t.getInTouch}</a>
+    </div>
   </div>
 </section>

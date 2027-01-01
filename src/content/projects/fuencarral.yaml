@@ -2,6 +2,7 @@ order: 3
 name: FUENCARRAL
 year: '2026'
 layout: half
+state: development
 cover:
   src: ../../assets/work/fuencarral/model.webp
   en: 'Aerial view of Calle de Fuencarral as a cut-out architectural model, from Gran Vía to Tribunal.'
@@ -16,15 +17,19 @@ gallery:
   - src: ../../assets/work/fuencarral/street.webp
     en: 'Roof terraces and party walls in low afternoon light.'
     es: 'Azoteas y medianeras con luz baja de tarde.'
-technologies: [TypeScript, Three.js, GSAP, Vite, Blender, Geometry Nodes, Python, GeoPandas, GDAL, Playwright]
+technologies: [TypeScript, Three.js, Blender, GSAP, Vite, Geometry Nodes, Python, GeoPandas, GDAL, Playwright]
 links:
   demo: https://lesterdaviel.github.io/fuencarral-demo/
 credits:
   en: 'Sources: Dirección General del Catastro (INSPIRE); Ayuntamiento de Madrid, CC BY 4.0; Instituto Geográfico Nacional, CC BY 4.0 scne.es; © OpenStreetMap contributors, ODbL. Materials: Poly Haven and ambientCG, CC0.'
   es: 'Fuentes: Dirección General del Catastro (INSPIRE); Ayuntamiento de Madrid, CC BY 4.0; Instituto Geográfico Nacional, CC BY 4.0 scne.es; © colaboradores de OpenStreetMap, ODbL. Materiales: Poly Haven y ambientCG, CC0.'
+proof:
+  - url: https://lesterdaviel.github.io/fuencarral-demo/
+    en: 'The figures of the premises, in the demo'
+    es: 'Las cifras de los locales, en la demo'
 en:
   category: Urban Reconstruction & Interactive Web
-  status: In development, public demo online
+  short: Criteria, visual direction and street review
   summary: 'A 691-metre stretch of Calle de Fuencarral, Madrid, rebuilt from open geographic data as an interactive architectural model on the web.'
   overview:
     - 'Fuencarral rebuilds the street between Gran Vía and Tribunal as an architectural model you can explore in the browser: 691 metres, 77 buildings and the shops at their feet.'
@@ -41,29 +46,27 @@ en:
   process:
     - 'Collect and align the public sources: cadastre, city council, national geographic institute and OpenStreetMap.'
     - 'Generate the buildings in Blender with Python and Geometry Nodes from that data.'
-    - 'Contrast shops and façades one by one: 349 premises in the data, 88 verified so far.'
+    - 'Contrast shops and façades one by one: of the 169 street-level premises, 88 are verified and 30 partly verified.'
     - 'Render with Cycles and take the model to the web with Three.js.'
     - 'Automated browser tests over the camera views, the navigation and the data.'
   features:
     implemented:
       - 'Model of the stretch between Gran Vía and Tribunal'
       - 'Camera views and navigation along the street'
-      - 'Information for each premises'
-    experimental:
-      - 'A whole day in one turn of the model, with a first test sequence of 36 images'
+      - 'Information for each verified premises'
+      - 'A whole day in one turn of the model: 360 images, one every four minutes'
     planned:
-      - 'Final version of the day sequence'
       - 'Verification of the remaining premises'
       - 'Testing on physical phones'
   performance:
-    - 'Measured on 31 December 2026 on a desktop with a dedicated graphics card: 60 frames per second, 263 draw calls and 4.96 MB on first load.'
-    - '47 automated browser tests. Mobile has only been checked through emulation.'
+    - '60 frames per second on a desktop with a dedicated graphics card. That is my own measurement on one computer, not a promise for every device.'
+    - 'I run automated browser tests before each release. Mobile has only been checked through emulation.'
   outcome:
     - 'A public demo of the complete stretch, built on sources that anyone can check.'
     - 'What I learned: accuracy is a decision you have to document. Keeping track of which premises are verified and which are not proved more useful than making everything look finished.'
 es:
   category: Reconstrucción urbana y web interactiva
-  status: En desarrollo, con demo pública
+  short: Criterio, dirección visual y revisión de la calle
   summary: 'Un tramo de 691 metros de la calle de Fuencarral, en Madrid, reconstruido con datos geográficos abiertos como maqueta interactiva en la web.'
   overview:
     - 'Fuencarral reconstruye la calle entre Gran Vía y Tribunal como una maqueta que se explora en el navegador: 691 metros, 77 edificios y los locales de sus bajos.'
@@ -80,23 +83,21 @@ es:
   process:
     - 'Reunir y alinear las fuentes públicas: Catastro, Ayuntamiento, Instituto Geográfico Nacional y OpenStreetMap.'
     - 'Generar los edificios en Blender con Python y Geometry Nodes a partir de esos datos.'
-    - 'Contrastar locales y fachadas uno a uno: 349 locales en los datos, 88 verificados hasta ahora.'
+    - 'Contrastar locales y fachadas uno a uno: de los 169 locales a pie de calle, 88 están verificados y 30 en parte.'
     - 'Renderizar con Cycles y llevar la maqueta a la web con Three.js.'
     - 'Pruebas automáticas en navegador sobre las vistas, la navegación y los datos.'
   features:
     implemented:
       - 'Maqueta del tramo entre Gran Vía y Tribunal'
       - 'Vistas de cámara y navegación a lo largo de la calle'
-      - 'Información de cada local'
-    experimental:
-      - 'Un día completo en una vuelta a la maqueta, con una primera secuencia de prueba de 36 imágenes'
+      - 'Información de cada local verificado'
+      - 'Un día completo en una vuelta a la maqueta: 360 imágenes, una cada cuatro minutos'
     planned:
-      - 'Versión final de la secuencia del día'
       - 'Verificación de los locales restantes'
       - 'Pruebas en móviles físicos'
   performance:
-    - 'Medido el 31 de diciembre de 2026 en un ordenador de sobremesa con tarjeta gráfica dedicada: 60 fotogramas por segundo, 263 llamadas de dibujo y 4,96 MB en la primera carga.'
-    - '47 pruebas automáticas en navegador. En móvil solo se ha comprobado mediante emulación.'
+    - '60 fps en escritorio con GPU dedicada. Es una medida propia en un solo ordenador, no una promesa para cualquier dispositivo.'
+    - 'Paso pruebas automáticas en navegador antes de cada publicación. En móvil solo se ha comprobado mediante emulación.'
   outcome:
     - 'Una demo pública del tramo completo, construida sobre fuentes que cualquiera puede consultar.'
     - 'Lo que aprendí: la exactitud es una decisión que hay que documentar. Saber qué locales están verificados y cuáles no resultó más útil que hacer que todo pareciera terminado.'

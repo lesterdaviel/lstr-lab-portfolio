@@ -2,11 +2,12 @@ order: 5
 name: SHAKEDABLOCKKK
 year: '2027'
 layout: half
+lab: true
+state: concept
 cover:
   src: ../../assets/work/shakedablockkk/poster.webp
   en: 'Opening screen of the website: SHAKEDABLOCKKK in worn off-white letters on black, with the word Afrika in red brushwork and a red listen button.'
   es: 'Pantalla inicial de la web: SHAKEDABLOCKKK en letras claras y gastadas sobre negro, con la palabra Afrika en trazo rojo y un botón rojo para escuchar.'
-coverWide: ../../assets/work/shakedablockkk/poster-wide.webp
 coverSmall: ../../assets/work/shakedablockkk/poster-small.webp
 gallery:
   - src: ../../assets/work/shakedablockkk/story.webp
@@ -21,7 +22,7 @@ gallery:
 technologies: [HTML, CSS, JavaScript, Sharp, Playwright]
 en:
   category: Digital Storytelling & Music Experience
-  status: Independent concept, new version not online yet
+  short: Concept, art direction and editing
   summary: 'Independent website concept for Shakedablockkk, an artist from Pan Bendito, Madrid: one page to read the story, listen on Spotify and prepare a booking.'
   notice: 'Independent concept, not the artist’s official website. Real captures of the site, with the concert photo turned off until its use is authorised.'
   overview:
@@ -60,16 +61,16 @@ en:
       - 'Publishing this version'
       - 'Testing on physical phones'
   performance:
-    - 'Lighthouse gives 100 in all four categories, on mobile and desktop. On mobile the main content appears in about one second and the whole page weighs 219 KB.'
-    - 'These are lab measurements on a desktop computer with an emulated phone.'
+    - 'The whole page weighs 219 KB. In my local tests with Lighthouse it gets the top score on mobile and desktop.'
+    - 'This version is not online, so nobody else can check those results yet. The phone was emulated.'
   outcome:
-    - 'A finished page that passes its 21 automated tests. This version is not online yet: the photo permission and the artist’s confirmation are pending.'
+    - 'A finished page that passes its own automated tests. This version is not online yet: the photo permission and the artist’s confirmation are pending.'
     - 'What I learned: a limitation in the material can set the direction. The poster exists because the photo was too small.'
   labels:
     planned: 'Not done yet'
 es:
   category: Narrativa digital y experiencia musical
-  status: Concepto independiente, nueva versión sin publicar
+  short: Concepto, dirección de arte y edición
   summary: 'Concepto web independiente para Shakedablockkk, artista de Pan Bendito (Madrid): una página para conocer su historia, escuchar y preparar una contratación.'
   notice: 'Concepto independiente, no es la web oficial del artista. Capturas reales de la web, con la foto del concierto desactivada hasta tener autorización.'
   overview:
@@ -108,10 +109,10 @@ es:
       - 'Publicar esta versión'
       - 'Pruebas en teléfonos físicos'
   performance:
-    - 'Lighthouse da 100 en las cuatro categorías, en móvil y escritorio. En móvil, el contenido principal aparece en torno a un segundo y toda la página pesa 219 KB.'
-    - 'Son medidas de laboratorio, hechas en un ordenador de sobremesa con un teléfono emulado.'
+    - 'Toda la página pesa 219 KB. En mis pruebas locales con Lighthouse obtiene la nota máxima en móvil y escritorio.'
+    - 'Esta versión no está en línea, así que todavía nadie más puede comprobar esos resultados. El teléfono era emulado.'
   outcome:
-    - 'Una página terminada que pasa sus 21 pruebas automáticas. Esta versión aún no está en línea: faltan el permiso de la foto y la confirmación del artista.'
+    - 'Una página terminada que pasa sus propias pruebas automáticas. Esta versión aún no está en línea: faltan el permiso de la foto y la confirmación del artista.'
     - 'Lo que aprendí: una limitación del material puede marcar la dirección. El cartel existe porque la foto era demasiado pequeña.'
   labels:
     planned: 'Aún sin hacer'

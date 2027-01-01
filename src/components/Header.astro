@@ -16,11 +16,6 @@ const t = ui[lang];
   <div class="bar cols">
     <a class="brand" href={href(lang)}>{site.registered ? <Fragment>LSTR<sup>®</sup> LAB</Fragment> : site.brand}</a>
     <Navigation lang={lang} />
-  </div>
-  <div class="meta cols">
-    {path === ''
-      ? <p>{t.place}</p>
-      : <a class="hit" href={href(lang, '#work')}><Arrow to="left" /> {t.project.back}</a>}
     <div class="tools">
       <div role="group" aria-label={t.language}>
         {langs.map((l, i) => (
@@ -34,3 +29,8 @@ const t = ui[lang];
     </div>
   </div>
 </header>
+<div class="meta">
+  {path === ''
+    ? <p>{t.place}</p>
+    : <a class="hit" href={href(lang, '#work')}><Arrow to="left" /> {t.project.back}</a>}
+</div>

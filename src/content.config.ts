@@ -6,7 +6,8 @@ const topics = z.array(z.object({ title: z.string(), body: z.string() })).defaul
 
 const text = z.object({
   category: z.string(),
-  status: z.string(),
+  /** Mi papel en una línea, para la tarjeta y los datos de la ficha. */
+  short: z.string(),
   /** Meta description: máximo 160 caracteres. */
   summary: z.string().max(160),
   overview: z.array(z.string()),
@@ -26,8 +27,8 @@ const text = z.object({
   outcome: z.array(z.string()),
   /** Aviso bajo la imagen principal (imágenes provisionales, por ejemplo). */
   notice: z.string().optional(),
-  /** Rótulos propios de esta ficha; los demás salen de src/i18n/ui.ts. `back` añade el enlace al listado. */
-  labels: z.object({ overview: z.string(), performance: z.string(), outcome: z.string(), demo: z.string(), repo: z.string(), back: z.string(), planned: z.string() }).partial().default({}),
+  /** Rótulos propios de esta ficha; los demás salen de src/i18n/ui.ts. */
+  labels: z.object({ overview: z.string(), performance: z.string(), outcome: z.string(), planned: z.string() }).partial().default({}),
 });
 
 const projects = defineCollection({
@@ -41,8 +42,11 @@ const projects = defineCollection({
       headline: z.array(z.string()).optional(),
       year: z.string(),
       layout: z.enum(['full', 'half']),
-      /** true = concepto sin desarrollo publicado: se etiqueta como CONCEPT en la portada. */
-      concept: z.boolean().default(false),
+      /** true = sección «Laboratorio» en lugar de «Trabajo seleccionado». */
+      lab: z.boolean().default(false),
+      state: z.enum(['live', 'development', 'concept', 'experimental']),
+      /** true = sello «Concepto independiente, no encargado por la marca» sobre la imagen. */
+      seal: z.boolean().default(false),
       cover: picture,
       /** Recorte panorámico opcional para la portada en escritorio. */
       coverWide: image().optional(),
@@ -54,6 +58,8 @@ const projects = defineCollection({
         .optional(),
       technologies: z.array(z.string()).default([]),
       links: z.object({ demo: z.url().optional(), repo: z.url().optional() }).default({}),
+      /** Dónde comprobar las cifras citadas: CI, informe o código. */
+      proof: z.array(z.object({ url: z.url(), en: z.string(), es: z.string() })).default([]),
       credits: z.object({ en: z.string(), es: z.string() }).optional(),
       en: text,
       es: text,

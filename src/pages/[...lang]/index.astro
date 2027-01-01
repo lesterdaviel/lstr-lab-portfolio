@@ -18,7 +18,7 @@ const jsonLd = {
   '@type': 'Person',
   name: site.name,
   url: new URL(href('en'), Astro.site).href,
-  jobTitle: 'Creative Technologist',
+  jobTitle: t.tagline,
   description: t.description,
   homeLocation: { '@type': 'City', name: 'Madrid', addressCountry: 'ES' },
   sameAs: [site.github, site.linkedin].filter(Boolean),
@@ -27,7 +27,8 @@ const jsonLd = {
 ---
 <Base lang={lang} path="" title={t.title} description={t.description} jsonLd={jsonLd}>
   <Hero lang={lang} />
-  <ProjectGrid projects={projects} lang={lang} />
+  <ProjectGrid id="work" title={t.selected} projects={projects.filter((p) => !p.data.lab)} lang={lang} priority />
+  <ProjectGrid id="lab" title={t.lab} projects={projects.filter((p) => p.data.lab)} lang={lang} />
   <About lang={lang} />
   <Contact lang={lang} />
 </Base>

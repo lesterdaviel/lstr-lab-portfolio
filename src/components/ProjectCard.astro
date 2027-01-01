@@ -5,30 +5,41 @@ import Arrow from './Arrow.astro';
 import Pic from './Pic.astro';
 
 interface Props { project: CollectionEntry<'projects'>; lang: Lang; priority?: boolean;
-  /** Fuerza el formato panorámico (enlace al siguiente proyecto). */
+  /** Fuerza el formato a todo el ancho (enlace al siguiente proyecto). */
   wide?: boolean }
 const { project, lang, priority, wide } = Astro.props;
-const { order, name, layout, cover, coverWide, coverSmall, concept } = project.data;
+const { order, name, year, layout, lab, state, seal, cover, coverWide, coverSmall, technologies } = project.data;
+const t = ui[lang];
+const text = project.data[lang];
 const full = wide || layout === 'full';
-// Proporciones medidas en la referencia (contenido de 975 px).
-const ratio = wide ? 2.1 : { 1: 975 / 282, 2: 484 / 240, 3: 484 / 240, 4: 484 / 231, 5: 484 / 231, 6: 975 / 292, 7: 975 / 183 }[order] ?? (full ? 975 / 282 : 2);
+// Laboratorio: 16:9 sin recortar, para que se vean enteros el edificio y las interfaces.
+const ratio = lab ? 16 / 9 : wide ? 2.1 : full ? 975 / 282 : 2;
+const small = lab || coverSmall ? (coverSmall ? 4 / 3 : 16 / 9) : full ? 4 / 3 : 3 / 2;
 ---
-<article class:list={['card', full && 'full']} data-reveal>
+<article class:list={['card', full && 'full']}>
   <a href={href(lang, `work/${project.id}/`)}>
-    <div class="frame" style={`--ratio:${ratio};view-transition-name:work-${project.id}`}>
+    <div class="frame" style={`--ratio:${ratio};--small:${small}`} data-reveal>
       <Pic
-        src={wide && layout === 'full' ? cover.src : coverWide ?? cover.src}
+        src={(!wide && coverWide) || cover.src}
         alt={cover[lang]}
         ratio={ratio}
         widths={full ? [800, 1200, 1600, 2000, 2400] : [480, 720, 960, 1280]}
         sizes={full ? '95vw' : '47vw'}
-        small={{ src: coverSmall ?? cover.src, ratio: full ? 4 / 3 : 3 / 2 }}
+        small={{ src: coverSmall ?? cover.src, ratio: small }}
         priority={priority}
       />
+      {seal && <p class="seal">{t.seal}</p>}
     </div>
     <div class="caption">
-      <h3><span class="num">{String(order).padStart(2, '0')}</span> <span><span class="name">{name}</span>{concept && <span class="tag"> {ui[lang].concept}</span>}</span></h3>
-      <p>{project.data[lang].category}</p>
+      <div>
+        <h3><span class="num">{String(order).padStart(2, '0')}</span> <span class="name">{name}</span></h3>
+        <p class="state"><span class="strong">{t.states[state]}</span>, {year}</p>
+      </div>
+      <div class="data">
+        <p class="category">{text.category}</p>
+        <p class="part"><span class="sr">{t.project.role}: </span>{text.short}</p>
+        <p class="stack"><span class="sr">{t.project.technologies}: </span>{technologies.slice(0, 3).join(', ')}</p>
+      </div>
       <Arrow />
     </div>
   </a>

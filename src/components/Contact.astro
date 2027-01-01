@@ -24,7 +24,7 @@ const links = [
     <ul class="links">
       {links.map((l) => (
         <li>{l.url.startsWith('mailto:')
-          ? <a href={l.url}><span class="label">{l.label}</span> <Arrow /></a>
+          ? <a href={l.url}><span class="label">{l.label}</span></a>
           : <a href={l.url} target="_blank" rel="noopener"><span class="label">{l.label}<span class="sr"> ({t.contact.newTab})</span></span><Arrow /></a>}</li>
       ))}
       {site.cv && <li><a href={asset(site.cv)} download><span class="label">{t.contact.download}<span class="sr"> (PDF)</span></span><Arrow to="down" /></a></li>}

@@ -49,7 +49,7 @@ await Promise.all(widths.map((width) => check(`${width}px: ${pages.length + 1} p
 })));
 
 await check('Orden, contador y ciclo de proyectos; el simulador de Dota 2 nunca se carga desde el portfolio', async () => {
-  const order = ['cold-culture', 'lifesim', 'fuencarral', 'footdistrict', 'shakedablockkk', 'dota-2-career-simulator', 'virtual-hq'];
+  const order = ['cold-culture', 'footdistrict', 'fuencarral', 'lifesim', 'shakedablockkk', 'dota-2-career-simulator', 'virtual-hq'];
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   const foreign = [];
@@ -58,7 +58,8 @@ await check('Orden, contador y ciclo de proyectos; el simulador de Dota 2 nunca 
   for (const lang of ['', 'es/']) {
     await page.goto(url(lang));
     assert.deepEqual(await slugs(), order);
-    assert.match(await page.textContent('#work .section-head'), /01–07/);
+    assert.match(await page.textContent('#work .section-head'), /01–04/);
+    assert.match(await page.textContent('#lab .section-head'), /05–07/);
     for (const [i, slug] of order.entries()) {
       await page.goto(url(`${lang}work/${slug}/`), { waitUntil: 'networkidle' });
       assert.deepEqual(await slugs(), [order[(i + 1) % order.length]]);
@@ -73,6 +74,21 @@ await check('Orden, contador y ciclo de proyectos; el simulador de Dota 2 nunca 
 await check(`${links.size} enlaces y archivos internos responden`, async () => {
   const bad = (await Promise.all([...links].map(async (l) => [(await fetch(l)).status, l]))).filter(([s]) => s !== 200);
   assert.deepEqual(bad, []);
+});
+await check('Tarjetas completas, sello en Cold Culture y FOOTDISTRICT, y captura antes del botón de demo', async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const states = ['En línea', 'En desarrollo', 'Concepto', 'Experimental'];
+  await page.goto(url('es/'));
+  const cards = await page.$$eval('.card', (all) => all.map((c) => ({ id: c.querySelector('a').pathname.split('/').at(-2), state: c.querySelector('.state .strong').textContent, year: c.querySelector('.state').textContent.slice(-4), stack: c.querySelector('.stack').lastChild.textContent.split(', ').length, rest: [...c.querySelectorAll('.category, .part')].every((e) => e.textContent.trim()), seal: c.querySelector('.seal')?.textContent })));
+  for (const c of cards) assert.ok(states.includes(c.state) && /^20\d\d$/.test(c.year) && c.stack >= 2 && c.stack <= 3 && c.rest, JSON.stringify(c));
+  assert.deepEqual(cards.filter((c) => c.seal === 'Concepto independiente, no encargado por la marca').map((c) => c.id), ['cold-culture', 'footdistrict']);
+  for (const { id } of cards) {
+    await page.goto(url(`es/work/${id}/`));
+    const r = await page.evaluate(() => ({ labels: [...document.querySelectorAll('.case > .actions a')].map((a) => a.firstChild.textContent.trim()), after: [...document.querySelectorAll('.case > .actions')].every((a) => a.previousElementSibling.matches('.case-cover')) }));
+    assert.ok(r.after && r.labels.every((l) => ['Abrir demo', 'Ver código'].includes(l)), `${id} ${r.labels}`);
+  }
+  await ctx.close();
 });
 await check('El CV es un PDF', async () => assert.equal((await fetch([...links].find((l) => l.endsWith('.pdf')))).headers.get('content-type'), 'application/pdf'));
 if (process.argv.includes('--external')) {
@@ -114,7 +130,7 @@ await Promise.all([
     await page.click('#work .card >> nth=0');
     await page.waitForURL('**/work/cold-culture/');
     await page.click('.next .card a');
-    await page.waitForURL('**/work/lifesim/');
+    await page.waitForURL('**/work/footdistrict/');
     await page.click('.meta > a');
     await page.waitForURL('**/#work');
   }),
@@ -125,8 +141,20 @@ await Promise.all([
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     const f = await page.evaluate(() => { const e = document.activeElement; return [e.getAttribute('href'), getComputedStyle(e).outlineStyle]; });
-    assert.ok(f[0].endsWith('/work/cold-culture/'));
+    assert.equal(f[0], '#work');
     assert.equal(f[1], 'solid');
+  }),
+  check('Primera pantalla: nombre, titular y botones sin hacer scroll; cabecera fija al bajar', async () => {
+    for (const [width, height] of [[320, 640], [390, 750], [768, 1024], [1366, 650]]) for (const path of ['', 'es/']) {
+      const page = await open({ viewport: { width, height } }, path);
+      assert.equal(await page.evaluate(() => document.querySelector('h1').textContent.trim().replace(/\s+/g, ' ')), 'Lester Gutiérrez');
+      const low = await page.$$eval('.tagline, .hero .btn', (all) => all.map((e) => e.getBoundingClientRect().bottom).filter((y) => y > innerHeight));
+      assert.deepEqual(low, [], `${path} ${width}×${height}`);
+      await page.evaluate(() => scrollTo({ top: 2500, behavior: 'instant' }));
+      const hidden = await page.$$eval('.nav a, .tools a', (all) => all.filter((a) => { const r = a.getBoundingClientRect(); return !a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).map((a) => a.textContent));
+      assert.deepEqual(hidden, [], `cabecera tapada a ${width}`);
+      await page.context().close();
+    }
   }),
   check('Sin JavaScript todo el contenido es visible', async () => {
     const page = await open({ javaScriptEnabled: false });
@@ -135,7 +163,8 @@ await Promise.all([
   }),
   check('Aparición al hacer scroll', async () => {
     const page = await open();
-    const last = page.locator('.card').last();
+    const last = page.locator('.card .frame').last();
+    assert.equal(await page.locator('.caption').last().evaluate((e) => getComputedStyle(e.closest('.card')).opacity), '1');
     assert.equal(await last.evaluate((e) => getComputedStyle(e).opacity), '0');
     await last.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1000);

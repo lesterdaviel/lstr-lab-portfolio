@@ -2,6 +2,8 @@ order: 1
 name: COLD CULTURE
 year: '2026'
 layout: full
+state: live
+seal: true
 cover:
   src: ../../assets/work/cold-culture/interior.webp
   en: 'Interior of the virtual store: garment rails, cast-iron columns and a red display table in front of a concrete wall.'
@@ -17,13 +19,20 @@ gallery:
   - src: ../../assets/work/cold-culture/model.webp
     en: 'The whole building shown as an architectural model on a plain background.'
     es: 'El edificio completo presentado como una maqueta sobre fondo liso.'
-technologies: [TypeScript, Three.js, GSAP, Vite, Blender, KTX2]
+technologies: [TypeScript, Three.js, Blender, GSAP, Vite, KTX2]
 links:
   demo: https://lesterdaviel.github.io/coldculture-fuencarral/
   repo: https://github.com/lesterdaviel/coldculture-fuencarral
+proof:
+  - url: https://github.com/lesterdaviel/coldculture-fuencarral/actions/workflows/pages.yml
+    en: 'Test runs on GitHub Actions'
+    es: 'Ejecuciones de las pruebas en GitHub Actions'
+  - url: https://github.com/lesterdaviel/coldculture-fuencarral/blob/main/src/logica.test.ts
+    en: 'Test code'
+    es: 'Código de las pruebas'
 en:
   category: Immersive Retail Experience
-  status: Independent concept, live demo online
+  short: Concept, spatial direction and review
   summary: 'Independent retail concept: a walkable 3D recreation of a store at Fuencarral 41, Madrid, from building model to garment rail, in the browser.'
   overview:
     - 'Cold Culture is an independent concept for a streetwear store at Calle de Fuencarral 41, in Madrid. The visitor starts with the building as an architectural model, comes down to the street, crosses the shopfront and ends up in front of the clothes.'
@@ -58,11 +67,11 @@ en:
     - 'Textures are compressed as KTX2. The detailed exterior model (17.9 MB) is only requested on desktop; phones receive a much lighter procedural version.'
     - 'Reflections are updated in alternation, and the image is refined progressively when the camera stops.'
   outcome:
-    - 'A complete, public demo with its source code open and 27 automated tests covering its logic.'
+    - 'A complete, public demo with its source code open and automated tests of its logic that run before every release.'
     - 'What I learned: measuring each frame is more reliable than assuming what a device can do, and a phone deserves its own model rather than a reduced desktop one.'
 es:
   category: Experiencia de retail inmersiva
-  status: Concepto independiente con demo pública
+  short: Concepto, dirección espacial y revisión
   summary: 'Concepto independiente de retail: recreación 3D de una tienda en Fuencarral 41, Madrid, de la maqueta del edificio al perchero, en el navegador.'
   overview:
     - 'Cold Culture es un concepto independiente para una tienda de streetwear en la calle de Fuencarral 41, en Madrid. La visita empieza con el edificio como maqueta, baja a la calle, cruza la fachada y termina delante de la ropa.'
@@ -97,5 +106,5 @@ es:
     - 'Las texturas van comprimidas en KTX2. El modelo exterior detallado (17,9 MB) solo se pide en escritorio; el móvil recibe una versión procedural mucho más ligera.'
     - 'Los reflejos se actualizan de forma alterna y la imagen se refina cuando la cámara se detiene.'
   outcome:
-    - 'Una demo pública completa, con el código abierto y 27 pruebas automáticas sobre su lógica.'
+    - 'Una demo pública completa, con el código abierto y pruebas automáticas de su lógica que se ejecutan antes de cada publicación.'
     - 'Lo que aprendí: medir cada fotograma es más fiable que suponer lo que puede un dispositivo, y el móvil merece su propio modelo en vez de uno de escritorio recortado.'

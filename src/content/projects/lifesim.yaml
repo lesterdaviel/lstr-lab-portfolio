@@ -1,7 +1,8 @@
-order: 2
+order: 4
 name: LIFE//SIM
 year: '2026'
-layout: half
+layout: full
+state: development
 cover:
   src: ../../assets/work/lifesim/ribera.webp
   en: 'Pixel-art riverside district with a basketball court, a metro entrance, trees and people walking.'
@@ -27,9 +28,16 @@ technologies: [TypeScript, Phaser 3, Vite, Web Storage]
 links:
   demo: https://lesterdaviel.github.io/lifesim/
   repo: https://github.com/lesterdaviel/lifesim
+proof:
+  - url: https://github.com/lesterdaviel/lifesim/tree/main/scripts
+    en: 'Check scripts'
+    es: 'Scripts de comprobación'
+  - url: https://github.com/lesterdaviel/lifesim/tree/main/src
+    en: 'Game code'
+    es: 'Código del juego'
 en:
   category: Game Development & Simulation Systems
-  status: In development, public alpha 0.1
+  short: Game design and direction
   summary: 'Life simulation in the browser: a pixel-art city with routines, money, housing, work, relationships and a metro that takes time. Public alpha.'
   overview:
     - 'LIFE//SIM is a life simulation that runs in the browser. You arrive in a fictional Spanish city at eighteen and decide how to spend your hours: study, look for work, rent a room, see people or sit by the river.'
@@ -70,7 +78,7 @@ en:
     - 'What I learned: a simulation grows faster than you can check it by hand. Shared rules and automated checks are what allow it to keep growing.'
 es:
   category: Desarrollo de videojuegos y sistemas de simulación
-  status: En desarrollo, alfa pública 0.1
+  short: Diseño del juego y dirección
   summary: 'Simulación de vida en el navegador: una ciudad en pixel art con rutinas, dinero, vivienda, trabajo, relaciones y metro. Alfa pública.'
   overview:
     - 'LIFE//SIM es una simulación de vida que funciona en el navegador. Llegas con dieciocho años a una ciudad española ficticia y decides en qué gastas las horas: estudiar, buscar trabajo, alquilar una habitación, ver a gente o sentarte junto al río.'

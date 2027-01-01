@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { href, ui, type Lang } from '../i18n/ui';
+import { ui, type Lang } from '../i18n/ui';
 import Arrow from './Arrow.astro';
 import Headline from './Headline.astro';
 import Pic from './Pic.astro';
@@ -11,7 +11,7 @@ import VideoPlayer from './VideoPlayer.astro';
 
 interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'>; lang: Lang }
 const { project, next, lang } = Astro.props;
-const { name, headline = [name], year, cover, coverSmall, gallery, video, technologies, links, credits } = project.data;
+const { name, headline = [name], year, cover, coverSmall, gallery, video, technologies, links, proof, credits, state, seal } = project.data;
 const text = project.data[lang];
 const t = { ...ui[lang].project, ...text.labels };
 const newTab = ui[lang].contact.newTab;
@@ -25,22 +25,24 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
 
   <dl class="facts cols">
     <div><dt>{t.category}</dt><dd>{text.category}</dd></div>
-    <div><dt>{t.status}</dt><dd>{text.status}</dd></div>
+    <div><dt>{t.role}</dt><dd>{text.short}</dd></div>
+    <div><dt>{t.status}</dt><dd>{ui[lang].states[state]}</dd></div>
     <div><dt>{t.year}</dt><dd>{year}</dd></div>
-    {external.length > 0 && (
-      <div>
-        <dt>{t.links}</dt>
-        {external.map(([label, url]) => <dd><a class="hit" href={url} target="_blank" rel="noopener">{label} <span class="sr">({newTab})</span><Arrow /></a></dd>)}
-      </div>
-    )}
   </dl>
 
   <figure class="case-cover">
-    <div class="frame" style={`--ratio:${16 / 9};${coverSmall ? `--small:${4 / 3};` : ''}view-transition-name:work-${project.id}`}>
+    <div class="frame" style={`--ratio:${16 / 9};--small:${coverSmall ? 4 / 3 : 16 / 9}`}>
       <Pic src={cover.src} alt={cover[lang]} ratio={16 / 9} widths={[480, 800, 1200, 1600, 2000, 2400]} sizes="95vw" small={coverSmall && { src: coverSmall, ratio: 4 / 3 }} priority />
+      {seal && <p class="seal">{ui[lang].seal}</p>}
     </div>
     {text.notice && <figcaption>{text.notice}</figcaption>}
   </figure>
+
+  {external.length > 0 && (
+    <div class="actions">
+      {external.map(([label, url], i) => <a class:list={['btn', i === 0 && 'solid']} href={url} target="_blank" rel="noopener">{label}<span class="sr"> ({newTab})</span> <Arrow /></a>)}
+    </div>
+  )}
 
   {before.map(([title, body]) => (
     <section class="row cols">
@@ -82,6 +84,15 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
     </section>
   ))}
 
+  {proof.length > 0 && (
+    <section class="row cols">
+      <h2>{t.proof}</h2>
+      <ul class="links small">
+        {proof.map((p) => <li><a href={p.url} target="_blank" rel="noopener"><span class="label">{p[lang]}<span class="sr"> ({newTab})</span></span><Arrow /></a></li>)}
+      </ul>
+    </section>
+  )}
+
   {video && <VideoPlayer video={video} lang={lang} />}
   {gallery.length > 0 && <ProjectGallery items={gallery} lang={lang} />}
 
@@ -92,7 +103,6 @@ const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) =
         {external.map(([label, url]) => (
           <li><a href={url} target="_blank" rel="noopener"><span class="label">{label}<span class="sr"> ({newTab})</span></span><Arrow /></a></li>
         ))}
-        {text.labels.back && <li><a href={href(lang, '#work')}><span class="label">{text.labels.back}</span><Arrow to="left" /></a></li>}
       </ul>
     </section>
   )}
