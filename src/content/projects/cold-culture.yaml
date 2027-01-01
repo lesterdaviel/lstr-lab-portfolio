@@ -1,0 +1,101 @@
+order: 1
+name: COLD CULTURE
+year: '2026'
+layout: full
+cover:
+  src: ../../assets/work/cold-culture/interior.webp
+  en: 'Interior of the virtual store: garment rails, cast-iron columns and a red display table in front of a concrete wall.'
+  es: 'Interior de la tienda virtual: percheros, columnas de fundición y una mesa roja delante de un muro de hormigón.'
+coverWide: ../../assets/work/cold-culture/interior-wide.webp
+gallery:
+  - src: ../../assets/work/cold-culture/facade.webp
+    en: 'Street view of the red shopfront at number 41, with the door open to the store.'
+    es: 'Fachada roja en el número 41, con la puerta abierta a la tienda.'
+  - src: ../../assets/work/cold-culture/rail.webp
+    en: 'Close view of the garments on the rail inside the virtual store.'
+    es: 'Vista cercana de las prendas colgadas en la tienda virtual.'
+  - src: ../../assets/work/cold-culture/model.webp
+    en: 'The whole building shown as an architectural model on a plain background.'
+    es: 'El edificio completo presentado como una maqueta sobre fondo liso.'
+technologies: [TypeScript, Three.js, GSAP, Vite, Blender, KTX2]
+links:
+  demo: https://lesterdaviel.github.io/coldculture-fuencarral/
+  repo: https://github.com/lesterdaviel/coldculture-fuencarral
+en:
+  category: Immersive Retail Experience
+  status: Independent concept, live demo online
+  summary: 'Independent retail concept: a walkable 3D recreation of a store at Fuencarral 41, Madrid, from building model to garment rail, in the browser.'
+  overview:
+    - 'Cold Culture is an independent concept for a streetwear store at Calle de Fuencarral 41, in Madrid. The visitor starts with the building as an architectural model, comes down to the street, crosses the shopfront and ends up in front of the clothes.'
+    - 'It is not a commission. The brand had no part in it, the sign is a provisional recreation of its name, and the product names and prices in the demo are placeholders.'
+  role:
+    - 'I set the concept, the spatial sequence, the references and the order of priorities, and I reviewed every version on screen.'
+    - 'The code was written with AI-assisted workflows: I brief the tools, test what they return and correct it until it matches what I am after.'
+  challenge:
+    - 'Online stores show products in a grid. A physical store sells through distance, light and the order in which you find things. The challenge was to bring that sequence to a browser without an installation or a long wait.'
+  direction:
+    - 'One strong red against concrete, white and pale iron columns. The red marks the path: shopfront, display table, sign.'
+    - 'The garments hang and fold like cloth, and the building is treated as an object first, a place later.'
+  process:
+    - 'Building, shopfront and store modelled in Blender, with the lighting baked into texture atlases.'
+    - 'Garments draped with cloth simulation in Blender, then given a light secondary motion that responds to the cursor.'
+    - 'A single camera path ties the three stages together: model, street and interior.'
+    - 'A 24-hour light cycle, with an option to compute the real position of the sun for a given date.'
+    - 'Product sheets open from the garments themselves, so browsing happens inside the space.'
+  features:
+    implemented:
+      - 'Journey from the model to the street and the store interior'
+      - '24-hour light cycle'
+      - 'Garments with secondary motion and product sheets'
+      - 'Lighter procedural model for phones'
+    experimental:
+      - 'Real sun position by date'
+    planned:
+      - 'Real catalogue and prices: the current ones are placeholders'
+      - 'Testing on physical phones'
+  performance:
+    - 'The scene measures its own frame time and adjusts resolution to the device instead of guessing from its name.'
+    - 'Textures are compressed as KTX2. The detailed exterior model (17.9 MB) is only requested on desktop; phones receive a much lighter procedural version.'
+    - 'Reflections are updated in alternation, and the image is refined progressively when the camera stops.'
+  outcome:
+    - 'A complete, public demo with its source code open and 27 automated tests covering its logic.'
+    - 'What I learned: measuring each frame is more reliable than assuming what a device can do, and a phone deserves its own model rather than a reduced desktop one.'
+es:
+  category: Experiencia de retail inmersiva
+  status: Concepto independiente con demo pública
+  summary: 'Concepto independiente de retail: recreación 3D de una tienda en Fuencarral 41, Madrid, de la maqueta del edificio al perchero, en el navegador.'
+  overview:
+    - 'Cold Culture es un concepto independiente para una tienda de streetwear en la calle de Fuencarral 41, en Madrid. La visita empieza con el edificio como maqueta, baja a la calle, cruza la fachada y termina delante de la ropa.'
+    - 'No es un encargo. La marca no ha participado, el rótulo es una recreación provisional de su nombre, y los nombres y precios de producto de la demo son de relleno.'
+  role:
+    - 'Definí el concepto, la secuencia espacial, las referencias y el orden de prioridades, y revisé cada versión en pantalla.'
+    - 'El código se escribió con flujos de trabajo asistidos por IA: doy las instrucciones, pruebo lo que devuelven las herramientas y lo corrijo hasta que se ajusta a lo que busco.'
+  challenge:
+    - 'Una tienda online enseña los productos en una cuadrícula. Una tienda física vende con la distancia, la luz y el orden en que encuentras las cosas. El reto era llevar esa secuencia al navegador sin instalaciones ni esperas largas.'
+  direction:
+    - 'Un rojo intenso frente al hormigón, el blanco y las columnas de hierro claras. El rojo marca el recorrido: fachada, mesa y rótulo.'
+    - 'Las prendas cuelgan y se pliegan como tela, y el edificio se presenta primero como objeto y después como lugar.'
+  process:
+    - 'Edificio, fachada y tienda modelados en Blender, con la iluminación precalculada en atlas de texturas.'
+    - 'Prendas con simulación de tela en Blender y un ligero movimiento secundario que responde al cursor.'
+    - 'Un único recorrido de cámara une las tres etapas: maqueta, calle e interior.'
+    - 'Ciclo de luz de 24 horas, con opción de calcular la posición real del sol en una fecha concreta.'
+    - 'Las fichas de producto se abren desde las propias prendas: la compra se explora dentro del espacio.'
+  features:
+    implemented:
+      - 'Recorrido de la maqueta a la calle y al interior de la tienda'
+      - 'Ciclo de luz de 24 horas'
+      - 'Prendas con movimiento secundario y fichas de producto'
+      - 'Modelo procedural más ligero para móvil'
+    experimental:
+      - 'Posición real del sol según la fecha'
+    planned:
+      - 'Catálogo y precios reales: los actuales son de relleno'
+      - 'Pruebas en móviles físicos'
+  performance:
+    - 'La escena mide su propio tiempo por fotograma y ajusta la resolución al dispositivo, en lugar de adivinarla por su nombre.'
+    - 'Las texturas van comprimidas en KTX2. El modelo exterior detallado (17,9 MB) solo se pide en escritorio; el móvil recibe una versión procedural mucho más ligera.'
+    - 'Los reflejos se actualizan de forma alterna y la imagen se refina cuando la cámara se detiene.'
+  outcome:
+    - 'Una demo pública completa, con el código abierto y 27 pruebas automáticas sobre su lógica.'
+    - 'Lo que aprendí: medir cada fotograma es más fiable que suponer lo que puede un dispositivo, y el móvil merece su propio modelo en vez de uno de escritorio recortado.'

@@ -1,0 +1,101 @@
+order: 6
+name: VIRTUAL HQ
+year: '2026'
+layout: full
+cover:
+  src: ../../assets/work/virtual-hq/golden-hour.webp
+  en: 'The LSTR LAB virtual building at golden hour: stacked concrete slabs, glass floors, timber slats and planted terraces.'
+  es: 'El edificio virtual de LSTR LAB a la hora dorada: losas de hormigón apiladas, plantas de vidrio, lamas de madera y terrazas con vegetación.'
+coverWide: ../../assets/work/virtual-hq/golden-hour-wide.webp
+gallery:
+  - src: ../../assets/work/virtual-hq/plaza.webp
+    en: 'The building from the square, with warm light on the concrete and the trees.'
+    es: 'El edificio desde la plaza, con luz cálida sobre el hormigón y los árboles.'
+  - src: ../../assets/work/virtual-hq/morning.webp
+    en: 'The same building under cool morning light.'
+    es: 'El mismo edificio con luz fría de mañana.'
+  - src: ../../assets/work/virtual-hq/street.webp
+    en: 'Daytime view from street level.'
+    es: 'Vista diurna desde el nivel de la calle.'
+technologies: [TypeScript, Next.js, React, Three.js, Tailwind CSS]
+links:
+  demo: https://lester-portfolio-eight.vercel.app/?modo=3d
+credits:
+  en: 'People: Microsoft Rocketbox, MIT licence. Materials and environments: Poly Haven, CC0.'
+  es: 'Personas: Microsoft Rocketbox, licencia MIT. Materiales y entornos: Poly Haven, CC0.'
+en:
+  category: Experimental Architecture & Creative Development
+  status: Experimental, online
+  summary: 'The LSTR LAB virtual building: five floors to explore in the browser, used to test architecture, light, navigation and performance.'
+  overview:
+    - 'Virtual HQ is the headquarters LSTR LAB does not have. A five-level building with a reception and a floor for each line of work, which you can look at from outside or walk through in first person.'
+    - 'It was my previous portfolio and it is still online. It now works as a laboratory: this is where I test light, materials and ways of moving through a space.'
+  role:
+    - 'I defined the building, the use of each floor and the atmosphere, and I decided what to keep and what to remove as it grew.'
+    - 'The development was AI-assisted, under my direction and review.'
+  challenge:
+    - 'A building is a slow way to read a portfolio. The challenge was to make it worth the walk and, at the same time, never force anyone to take it.'
+  direction:
+    - 'Concrete slabs with deep overhangs, glass, timber slats and planted terraces, among brick apartment blocks that could be in Madrid.'
+    - 'Light is the main tool. Morning, midday, golden hour, blue hour and night change the character of the same volume.'
+  process:
+    - 'Massing first: five slabs, the overhangs and the relation with the square.'
+    - 'A floor for each subject, with the reception as the starting point.'
+    - 'Lighting moods, including one that follows the local time of the visitor.'
+    - 'Navigation from outside, by floors and in first person.'
+    - 'A light version without 3D for phones and for people who prefer reduced motion.'
+  features:
+    implemented:
+      - 'Five levels and first-person navigation'
+      - 'Lighting moods and local time'
+      - 'Three quality profiles'
+      - 'Light version without 3D'
+    experimental:
+      - 'The building as a research space for materials and performance'
+    planned:
+      - 'Testing the 3D version on physical phones'
+  performance:
+    - 'Around 60 frames per second on a desktop with the balanced profile. The 3D version has not been tested on a physical phone.'
+    - 'People lose detail with distance, and the visitor can choose between three quality profiles.'
+    - 'Phones receive the version without 3D automatically.'
+  outcome:
+    - 'The building works as an experiment. As a way to read a portfolio, a page is faster.'
+    - 'This website takes the opposite route: the work comes first, and the building is one more project.'
+es:
+  category: Arquitectura experimental y desarrollo creativo
+  status: Experimental, en línea
+  summary: 'El edificio virtual de LSTR LAB: cinco plantas que se exploran en el navegador para probar arquitectura, luz, navegación y rendimiento.'
+  overview:
+    - 'Virtual HQ es la sede que LSTR LAB no tiene. Un edificio de cinco niveles con recepción y una planta para cada línea de trabajo, que se mira desde fuera o se recorre en primera persona.'
+    - 'Fue mi portfolio anterior y sigue en línea. Ahora funciona como laboratorio: aquí pruebo luz, materiales y formas de moverse por un espacio.'
+  role:
+    - 'Definí el edificio, el uso de cada planta y la atmósfera, y decidí qué conservar y qué quitar a medida que crecía.'
+    - 'El desarrollo fue asistido por IA, bajo mi dirección y revisión.'
+  challenge:
+    - 'Un edificio es una forma lenta de leer un portfolio. El reto era que mereciera el paseo y, a la vez, no obligar a nadie a darlo.'
+  direction:
+    - 'Losas de hormigón con grandes voladizos, vidrio, lamas de madera y terrazas con vegetación, entre bloques de ladrillo que podrían estar en Madrid.'
+    - 'La luz es la herramienta principal. Mañana, mediodía, hora dorada, hora azul y noche cambian el carácter del mismo volumen.'
+  process:
+    - 'Primero el volumen: cinco losas, los voladizos y la relación con la plaza.'
+    - 'Una planta para cada tema, con la recepción como punto de partida.'
+    - 'Ambientes de luz, incluido uno que sigue la hora local del visitante.'
+    - 'Navegación desde fuera, por plantas y en primera persona.'
+    - 'Una versión ligera sin 3D para móviles y para quien prefiere menos movimiento.'
+  features:
+    implemented:
+      - 'Cinco niveles y navegación en primera persona'
+      - 'Ambientes de luz y hora local'
+      - 'Tres perfiles de calidad'
+      - 'Versión ligera sin 3D'
+    experimental:
+      - 'El edificio como espacio de investigación de materiales y rendimiento'
+    planned:
+      - 'Probar la versión 3D en móviles físicos'
+  performance:
+    - 'Alrededor de 60 fotogramas por segundo en escritorio con el perfil equilibrado. La versión 3D no se ha probado en un móvil físico.'
+    - 'Las personas pierden detalle con la distancia, y el visitante puede elegir entre tres perfiles de calidad.'
+    - 'Los móviles reciben automáticamente la versión sin 3D.'
+  outcome:
+    - 'El edificio funciona como experimento. Para leer un portfolio, una página es más rápida.'
+    - 'Esta web sigue el camino contrario: el trabajo va primero y el edificio es un proyecto más.'

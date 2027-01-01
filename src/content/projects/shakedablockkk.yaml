@@ -1,0 +1,65 @@
+order: 5
+name: SHAKEDABLOCKKK
+year: '2027'
+layout: half
+concept: true
+cover:
+  src: ../../assets/work/shakedablockkk/concept.webp
+  en: 'Provisional concept image: a white light breaking through deep blue smoke.'
+  es: 'Imagen conceptual provisional: una luz blanca que atraviesa humo azul intenso.'
+en:
+  category: Digital Storytelling & Music Experience
+  status: Concept, nothing built yet
+  summary: 'Concept for an interactive music experience rooted in urban culture. Creative direction stage: there is no demo or public code yet.'
+  notice: 'Provisional image made for this page. It will be replaced when the project has real material.'
+  overview:
+    - 'SHAKEDABLOCKKK is a concept for a music experience on the web: a place where tracks, neighbourhood and image are explored together instead of played from a list.'
+    - 'This page documents an idea in its first stage. There is no demo, no released music and no finished identity.'
+  role:
+    - 'Concept and creative direction.'
+  challenge:
+    - 'Most music pages are a player with a cover. I want to find out whether a story told through sound and place can hold attention without becoming a video.'
+  direction:
+    - 'Night, saturated blue and a single light source. Figures that are guessed at more than shown.'
+    - 'Urban culture treated from the inside: real streets and real codes, without the usual postcard.'
+  process:
+    - 'Now: references, tone and a first visual direction.'
+    - 'Next: a short script with one track and one place.'
+    - 'After that: an interactive prototype to check whether the idea works.'
+  features:
+    planned:
+      - 'Visual identity'
+      - 'Script for a first chapter'
+      - 'Interactive prototype with sound'
+  performance:
+    - 'Nothing to measure yet. The starting conditions are that sound never plays by itself and that the piece must work on a phone.'
+  outcome:
+    - 'Pending. This section will be written when there is something to test.'
+es:
+  category: Narrativa digital y experiencia musical
+  status: Concepto, aún sin desarrollo
+  summary: 'Concepto de experiencia musical interactiva ligada a la cultura urbana. En fase de dirección creativa: aún no hay demo ni código público.'
+  notice: 'Imagen provisional hecha para esta página. Se sustituirá cuando el proyecto tenga material real.'
+  overview:
+    - 'SHAKEDABLOCKKK es un concepto de experiencia musical en la web: un lugar donde los temas, el barrio y la imagen se exploran juntos en vez de sonar en una lista.'
+    - 'Esta página documenta una idea en su primera fase. No hay demo, música publicada ni identidad terminada.'
+  role:
+    - 'Concepto y dirección creativa.'
+  challenge:
+    - 'Casi todas las páginas de música son un reproductor con una portada. Quiero averiguar si una historia contada con sonido y lugar puede mantener la atención sin convertirse en un vídeo.'
+  direction:
+    - 'Noche, azul saturado y una sola fuente de luz. Figuras que se intuyen más de lo que se ven.'
+    - 'Cultura urbana tratada desde dentro: calles y códigos reales, sin la postal de siempre.'
+  process:
+    - 'Ahora: referencias, tono y una primera dirección visual.'
+    - 'Después: un guion corto con un tema y un lugar.'
+    - 'Más adelante: un prototipo interactivo para comprobar si la idea funciona.'
+  features:
+    planned:
+      - 'Identidad visual'
+      - 'Guion de un primer capítulo'
+      - 'Prototipo interactivo con sonido'
+  performance:
+    - 'Todavía no hay nada que medir. Las condiciones de partida son que el sonido nunca empiece solo y que la pieza funcione en un móvil.'
+  outcome:
+    - 'Pendiente. Este apartado se escribirá cuando haya algo que probar.'

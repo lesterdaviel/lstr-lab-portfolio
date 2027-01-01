@@ -1,0 +1,102 @@
+order: 3
+name: FUENCARRAL
+year: '2026'
+layout: half
+cover:
+  src: ../../assets/work/fuencarral/model.webp
+  en: 'Aerial view of Calle de Fuencarral as a cut-out architectural model, from Gran Vía to Tribunal.'
+  es: 'Vista aérea de la calle de Fuencarral como maqueta recortada, de Gran Vía a Tribunal.'
+gallery:
+  - src: ../../assets/work/fuencarral/section.webp
+    en: 'The full stretch of the street in profile, with the ground cut like a section.'
+    es: 'El tramo completo de la calle de perfil, con el terreno cortado en sección.'
+  - src: ../../assets/work/fuencarral/rooftops.webp
+    en: 'Tiled roofs, chimneys and balconies seen from above.'
+    es: 'Tejados, chimeneas y balcones vistos desde arriba.'
+  - src: ../../assets/work/fuencarral/street.webp
+    en: 'Roof terraces and party walls in low afternoon light.'
+    es: 'Azoteas y medianeras con luz baja de tarde.'
+technologies: [TypeScript, Three.js, GSAP, Vite, Blender, Geometry Nodes, Python, GeoPandas, GDAL, Playwright]
+links:
+  demo: https://lesterdaviel.github.io/fuencarral-demo/
+credits:
+  en: 'Sources: Dirección General del Catastro (INSPIRE); Ayuntamiento de Madrid, CC BY 4.0; Instituto Geográfico Nacional, CC BY 4.0 scne.es; © OpenStreetMap contributors, ODbL. Materials: Poly Haven and ambientCG, CC0.'
+  es: 'Fuentes: Dirección General del Catastro (INSPIRE); Ayuntamiento de Madrid, CC BY 4.0; Instituto Geográfico Nacional, CC BY 4.0 scne.es; © colaboradores de OpenStreetMap, ODbL. Materiales: Poly Haven y ambientCG, CC0.'
+en:
+  category: Urban Reconstruction & Interactive Web
+  status: In development, public demo online
+  summary: 'A 691-metre stretch of Calle de Fuencarral, Madrid, rebuilt from open geographic data as an interactive architectural model on the web.'
+  overview:
+    - 'Fuencarral rebuilds the street between Gran Vía and Tribunal as an architectural model you can explore in the browser: 691 metres, 77 buildings and the shops at their feet.'
+    - 'The volumes come from public geographic data, not from a visual guess. Where the data stops, the model stays simple instead of inventing detail.'
+  role:
+    - 'I chose the stretch, set the criteria for what counts as accurate, directed the look of the model and reviewed the street building by building.'
+    - 'The data pipeline and the viewer were built with AI-assisted workflows that I briefed, checked against the sources and corrected.'
+  challenge:
+    - 'Turning cadastral footprints into architecture. Official data gives outlines, heights and floors, but says nothing about a cornice, a balcony or a roof.'
+    - 'The second part was weight: a whole street of buildings had to open quickly in a web page.'
+  direction:
+    - 'A physical model on a neutral table, cut out of the ground, with warm side light and long shadows. The object first, the city afterwards.'
+    - 'A quiet palette of brick, tile, stone and plaster, so that the shape of the street is what you read.'
+  process:
+    - 'Collect and align the public sources: cadastre, city council, national geographic institute and OpenStreetMap.'
+    - 'Generate the buildings in Blender with Python and Geometry Nodes from that data.'
+    - 'Contrast shops and façades one by one: 349 premises in the data, 88 verified so far.'
+    - 'Render with Cycles and take the model to the web with Three.js.'
+    - 'Automated browser tests over the camera views, the navigation and the data.'
+  features:
+    implemented:
+      - 'Model of the stretch between Gran Vía and Tribunal'
+      - 'Camera views and navigation along the street'
+      - 'Information for each premises'
+    experimental:
+      - 'A whole day in one turn of the model, with a first test sequence of 36 images'
+    planned:
+      - 'Final version of the day sequence'
+      - 'Verification of the remaining premises'
+      - 'Testing on physical phones'
+  performance:
+    - 'Measured on 31 December 2026 on a desktop with a dedicated graphics card: 60 frames per second, 263 draw calls and 4.96 MB on first load.'
+    - '47 automated browser tests. Mobile has only been checked through emulation.'
+  outcome:
+    - 'A public demo of the complete stretch, built on sources that anyone can check.'
+    - 'What I learned: accuracy is a decision you have to document. Keeping track of which premises are verified and which are not proved more useful than making everything look finished.'
+es:
+  category: Reconstrucción urbana y web interactiva
+  status: En desarrollo, con demo pública
+  summary: 'Un tramo de 691 metros de la calle de Fuencarral, en Madrid, reconstruido con datos geográficos abiertos como maqueta interactiva en la web.'
+  overview:
+    - 'Fuencarral reconstruye la calle entre Gran Vía y Tribunal como una maqueta que se explora en el navegador: 691 metros, 77 edificios y los locales de sus bajos.'
+    - 'Los volúmenes salen de datos geográficos públicos, no de una aproximación visual. Donde los datos se acaban, la maqueta se queda sencilla en lugar de inventar detalle.'
+  role:
+    - 'Elegí el tramo, fijé qué se considera exacto, dirigí el aspecto de la maqueta y revisé la calle edificio por edificio.'
+    - 'El tratamiento de datos y el visor se construyeron con flujos de trabajo asistidos por IA que yo dirigí, contrasté con las fuentes y corregí.'
+  challenge:
+    - 'Convertir huellas catastrales en arquitectura. Los datos oficiales dan contornos, alturas y plantas, pero no dicen nada de una cornisa, un balcón o un tejado.'
+    - 'La segunda parte era el peso: una calle entera de edificios tenía que abrirse rápido en una página web.'
+  direction:
+    - 'Una maqueta física sobre una mesa neutra, recortada del terreno, con luz lateral cálida y sombras largas. Primero el objeto, después la ciudad.'
+    - 'Una paleta tranquila de ladrillo, teja, piedra y revoco, para que lo que se lea sea la forma de la calle.'
+  process:
+    - 'Reunir y alinear las fuentes públicas: Catastro, Ayuntamiento, Instituto Geográfico Nacional y OpenStreetMap.'
+    - 'Generar los edificios en Blender con Python y Geometry Nodes a partir de esos datos.'
+    - 'Contrastar locales y fachadas uno a uno: 349 locales en los datos, 88 verificados hasta ahora.'
+    - 'Renderizar con Cycles y llevar la maqueta a la web con Three.js.'
+    - 'Pruebas automáticas en navegador sobre las vistas, la navegación y los datos.'
+  features:
+    implemented:
+      - 'Maqueta del tramo entre Gran Vía y Tribunal'
+      - 'Vistas de cámara y navegación a lo largo de la calle'
+      - 'Información de cada local'
+    experimental:
+      - 'Un día completo en una vuelta a la maqueta, con una primera secuencia de prueba de 36 imágenes'
+    planned:
+      - 'Versión final de la secuencia del día'
+      - 'Verificación de los locales restantes'
+      - 'Pruebas en móviles físicos'
+  performance:
+    - 'Medido el 31 de diciembre de 2026 en un ordenador de sobremesa con tarjeta gráfica dedicada: 60 fotogramas por segundo, 263 llamadas de dibujo y 4,96 MB en la primera carga.'
+    - '47 pruebas automáticas en navegador. En móvil solo se ha comprobado mediante emulación.'
+  outcome:
+    - 'Una demo pública del tramo completo, construida sobre fuentes que cualquiera puede consultar.'
+    - 'Lo que aprendí: la exactitud es una decisión que hay que documentar. Saber qué locales están verificados y cuáles no resultó más útil que hacer que todo pareciera terminado.'

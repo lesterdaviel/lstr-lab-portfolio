@@ -1,0 +1,101 @@
+order: 4
+name: FOOTDISTRICT
+year: '2026'
+layout: half
+cover:
+  src: ../../assets/work/footdistrict/wall.webp
+  en: 'Interior of the store model: a black wall of lit niches with sneakers, concrete plinths and a metal pyramid.'
+  es: 'Interior de la tienda modelada: una pared negra de nichos iluminados con zapatillas, pedestales de hormigón y una pirámide metálica.'
+gallery:
+  - src: ../../assets/work/footdistrict/facade.webp
+    en: 'The shopfront on Calle de Valverde, with balconies above and the street running downhill.'
+    es: 'La fachada en la calle de Valverde, con balcones encima y la calle en pendiente.'
+  - src: ../../assets/work/footdistrict/hall.webp
+    en: 'The main hall, with the niche wall on one side and shelves and clothing on the other.'
+    es: 'La nave principal, con la pared de nichos a un lado y baldas y ropa al otro.'
+  - src: ../../assets/work/footdistrict/jordan-room.webp
+    en: 'The room at the back of the store dedicated to Jordan sneakers.'
+    es: 'La sala del fondo de la tienda, dedicada a las zapatillas Jordan.'
+technologies: [JavaScript, Three.js, WebGL, esbuild]
+links:
+  demo: https://lesterdaviel.github.io/footdistrict-madrid-demo/
+en:
+  category: Digital Fashion & Retail Experience
+  status: Unofficial study, live demo online
+  summary: 'Unofficial 3D study of a sneaker store in Madrid. Architecture, materials, light and product, all written in code and served as one file.'
+  overview:
+    - 'An unofficial 3D study of the FOOTDISTRICT store at Calle de Valverde 35, in Madrid. It can be seen as a cut-away model, on a guided walk or on foot, and the sneakers can be examined one at a time.'
+    - 'FOOTDISTRICT is a trademark of its owner. This is a personal study, made without its participation, and the measurements are approximate.'
+  role:
+    - 'I chose the store, gathered the references and decided what had to be recognisable: the niche wall, the concrete, the back room.'
+    - 'I directed an AI-assisted build and corrected proportions, materials and light over successive versions.'
+  challenge:
+    - 'Sneaker culture is physical: queues, shelves, boxes, the pair in your hand. The question was how much of that survives in a browser.'
+    - 'I added a constraint: no photographs and no downloaded models. Everything had to be built by code.'
+  direction:
+    - 'Black, concrete and white light. The architecture stays quiet so the colour comes from the product.'
+    - 'Each niche works as a small shop window, and the layout leads to the room at the back.'
+  process:
+    - 'Volume of the building from cadastral data, and a table of measurements for the façade.'
+    - 'The eleven neighbouring buildings, so the store belongs to a street.'
+    - 'Interior, furniture, sneakers and clothing generated as geometry, with materials also made by code.'
+    - 'Three ways to visit: model, guided walk and on foot.'
+    - 'A sneaker viewer to look at a pair up close.'
+  features:
+    implemented:
+      - 'Model, guided walk and on-foot modes'
+      - 'Sneaker viewer'
+      - 'Jordan room'
+      - 'Quality that adapts to the device'
+    experimental:
+      - 'People inside the store, as an option'
+    planned:
+      - 'Testing on physical phones'
+      - 'More precise measurements of the interior'
+  performance:
+    - 'The whole piece is a single HTML file of about 1.3 MB, with no external images or models.'
+    - 'Measured on a desktop with an RX 6600 graphics card at 1080p: 3 to 4.4 milliseconds per frame, about 5.5 seconds for the first load and 2.1 on repeat visits.'
+    - '21 automated checks accompany each version. Mobile has only been checked through emulation.'
+  outcome:
+    - 'A public demo that opens from a link and needs nothing else.'
+    - 'What I learned: working without photographs forces you to understand how a shop is built, because every shelf and every joint has to be described.'
+es:
+  category: Moda digital y experiencia de retail
+  status: Estudio no oficial con demo pública
+  summary: 'Estudio 3D no oficial de una tienda de zapatillas en Madrid. Arquitectura, materiales, luz y producto, escritos en código y en un solo archivo.'
+  overview:
+    - 'Un estudio 3D no oficial de la tienda FOOTDISTRICT en la calle de Valverde 35, en Madrid. Se puede ver como maqueta abierta, en un recorrido guiado o a pie, y las zapatillas se pueden examinar una a una.'
+    - 'FOOTDISTRICT es una marca de su titular. Este es un estudio personal, hecho sin su participación, y las medidas son aproximadas.'
+  role:
+    - 'Elegí la tienda, reuní las referencias y decidí qué tenía que reconocerse: la pared de nichos, el hormigón, la sala del fondo.'
+    - 'Dirigí un desarrollo asistido por IA y corregí proporciones, materiales y luz en versiones sucesivas.'
+  challenge:
+    - 'La cultura de las zapatillas es física: colas, baldas, cajas, el par en la mano. La pregunta era cuánto de eso sobrevive en un navegador.'
+    - 'Añadí una restricción: sin fotografías ni modelos descargados. Todo debía construirse por código.'
+  direction:
+    - 'Negro, hormigón y luz blanca. La arquitectura se mantiene en silencio para que el color venga del producto.'
+    - 'Cada nicho funciona como un pequeño escaparate, y la planta conduce a la sala del fondo.'
+  process:
+    - 'Volumen del edificio a partir de datos catastrales y una tabla de medidas para la fachada.'
+    - 'Los once edificios vecinos, para que la tienda pertenezca a una calle.'
+    - 'Interior, mobiliario, zapatillas y ropa generados como geometría, con materiales también hechos por código.'
+    - 'Tres formas de visitarla: maqueta, recorrido guiado y a pie.'
+    - 'Un visor para mirar un par de cerca.'
+  features:
+    implemented:
+      - 'Modos maqueta, recorrido guiado y a pie'
+      - 'Visor de zapatillas'
+      - 'Sala Jordan'
+      - 'Calidad que se adapta al dispositivo'
+    experimental:
+      - 'Personas dentro de la tienda, como opción'
+    planned:
+      - 'Pruebas en móviles físicos'
+      - 'Medidas más precisas del interior'
+  performance:
+    - 'La pieza completa es un solo archivo HTML de unos 1,3 MB, sin imágenes ni modelos externos.'
+    - 'Medido en un ordenador con tarjeta gráfica RX 6600 a 1080p: entre 3 y 4,4 milisegundos por fotograma, unos 5,5 segundos en la primera carga y 2,1 en las siguientes.'
+    - '21 comprobaciones automáticas acompañan cada versión. En móvil solo se ha comprobado mediante emulación.'
+  outcome:
+    - 'Una demo pública que se abre desde un enlace y no necesita nada más.'
+    - 'Lo que aprendí: trabajar sin fotografías obliga a entender cómo está construida una tienda, porque hay que describir cada balda y cada junta.'
