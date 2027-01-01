@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+import { asset, ui, type Lang } from '../i18n/ui';
+import Arrow from './Arrow.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const longest = Math.max(...t.contact.headline.map((line) => line.length));
+const links = [
+  { label: 'GitHub', url: site.github },
+  { label: 'LinkedIn', url: site.linkedin },
+  { label: site.email, url: site.email && `mailto:${site.email}` },
+].filter((l) => l.url);
+---
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="section-head">
+    <p class="strong">{t.contact.title}</p>
+    <p>{site.year}</p>
+  </div>
+  <h2 id="contact-title" class="display fit" style={`--chars:${longest}`}>{t.contact.headline.map((line) => <Fragment><span>{line}</span>{' '}</Fragment>)}</h2>
+  <div class="contact-foot">
+    <p>{t.contact.place}<br />{t.available}</p>
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.url} target="_blank" rel="noopener">{l.label} <span class="sr">({t.contact.newTab})</span><Arrow /></a></li>
+      ))}
+      {site.cv && <li><a href={asset(site.cv)} download>{t.contact.download} <span class="sr">(PDF)</span><Arrow to="down" /></a></li>}
+    </ul>
+  </div>
+</section>

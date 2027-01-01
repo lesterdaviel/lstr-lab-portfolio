@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import displayFont from '../assets/fonts/work-sans-850.woff2?url';
+import textFont from '../assets/fonts/inter-tight-var.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+import { asset, href, langs, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Ruta sin idioma ni base: '', 'work/lifesim/' */
+  path: string;
+  title: string;
+  description: string;
+  /** Ruta absoluta de la imagen para redes (1200×630). */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  jsonLd?: object;
+  noindex?: boolean;
+}
+const { lang, path, title, description, image = asset('og.jpg'), imageAlt = ui[Astro.props.lang].title, type = 'website', jsonLd, noindex } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const canonical = abs(href(lang, path));
+const other = href('es', path);
+---
+<!doctype html>
+<html lang={lang} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {lang === 'en' && !noindex && (
+      <script is:inline define:vars={{ other }}>
+        // Quien eligió español vuelve a español al entrar por la versión inglesa. Atrás/adelante no redirigen.
+        try {
+          if (localStorage.getItem('lstr:lang') === 'es' && performance.getEntriesByType('navigation')[0]?.type === 'navigate')
+            location.replace(other + location.hash);
+        } catch {}
+      </script>
+    )}
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, path))} />)}
+        <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+      </Fragment>
+    )}
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <meta name="theme-color" content="#efeee7" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    <meta property="og:image" content={abs(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+    <script is:inline type="speculationrules" set:html={JSON.stringify({
+      prefetch: [{ where: { href_matches: `${href('en')}*work/*` }, eagerness: 'moderate' }],
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui[lang].skip}</a>
+    <Header lang={lang} path={path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+    <script>
+      document.querySelectorAll<HTMLElement>('[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => {
+          try { localStorage.setItem('lstr:lang', a.dataset.lang!); } catch {}
+        }),
+      );
+      // Solo se oculta lo que está por debajo de la pantalla: sin JS, todo el contenido es visible.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            seen.unobserve(e.target);
+          } else if (e.boundingClientRect.top > 0) e.target.classList.add('reveal');
+        }));
+        document.querySelectorAll('[data-reveal]').forEach((el) => seen.observe(el));
+      }
+    </script>
+  </body>
+</html>

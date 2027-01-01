@@ -1,0 +1,173 @@
+export const langs = ['en', 'es'] as const;
+export type Lang = (typeof langs)[number];
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+/** Ruta interna con la base de publicación. `to` sin barra inicial: 'work/lifesim/', '#about', ''. */
+export const href = (lang: Lang, to = '') => `${base}${lang === 'en' ? '' : `${lang}/`}${to}`;
+/** Archivo de /public. */
+export const asset = (path: string) => `${base}${path}`;
+
+const en = {
+  title: 'LSTR LAB — Creative technologist in Madrid',
+  description:
+    'Portfolio of Lester, a Madrid-based creative technologist working between fashion, retail, AI-assisted development and interactive web.',
+  skip: 'Skip to content',
+  nav: { label: 'Main', work: 'Work', about: 'About', contact: 'Contact' },
+  language: 'Language',
+  cv: 'CV',
+  cvLabel: 'Download CV (PDF, in Spanish)',
+  place: 'Madrid, ES — Independent Creative Lab',
+  lead: 'Digital experiences at the intersection of fashion, AI and interactive technology.',
+  available: 'Available for work',
+  where: '2027 — Madrid / Remote',
+  selected: 'Selected Work',
+  concept: 'Concept',
+  about: {
+    title: 'About',
+    place: 'Lester — Madrid, Spain',
+    positioning: [
+      'Creative Technologist',
+      'AI-Assisted Development',
+      'Interactive Digital Experiences',
+      'Fashion & Retail Innovation',
+    ],
+    body: [
+      "I'm Lester, a Madrid-based creative technologist exploring the intersection of fashion, retail, artificial intelligence and interactive development.",
+      'Through LSTR LAB, my independent creative laboratory, I develop digital experiences, immersive environments and simulation systems.',
+      'My background in physical retail at Decathlon, combined with my education in Fashion and Luxury Marketing and Communication at Vogue College and my training in web development, shapes how I approach digital products.',
+      "I'm particularly interested in connecting creative technology with real consumer experiences and business opportunities.",
+      'Currently available for junior roles, freelance projects and creative collaborations.',
+    ],
+    applied: 'Applied in the projects',
+    background: 'From retail work and studies',
+    learning: 'Still learning',
+    tools: 'Tools used in the projects',
+  },
+  contact: {
+    title: 'Contact',
+    headline: ["Let's build", 'something.'],
+    place: 'Madrid / Remote',
+    download: 'Download CV',
+    newTab: 'opens in a new tab',
+  },
+  footer: {
+    note: 'Independent, self-initiated projects. Cold Culture, FOOTDISTRICT and any other brand shown belong to their owners; LSTR LAB has no affiliation with them.',
+    top: 'Back to top',
+  },
+  project: {
+    back: 'All work',
+    category: 'Category',
+    status: 'Status',
+    year: 'Year',
+    links: 'Links',
+    demo: 'Open live demo',
+    repo: 'Source code',
+    overview: 'Overview',
+    role: 'My Role',
+    challenge: 'Challenge',
+    direction: 'Creative Direction',
+    process: 'Development Process',
+    technologies: 'Technologies',
+    undecided: 'Not decided yet',
+    features: 'State of the Build',
+    implemented: 'Implemented',
+    experimental: 'Experimental',
+    planned: 'Planned',
+    performance: 'Performance & Optimization',
+    outcome: 'Outcome & Learnings',
+    gallery: 'Gallery',
+    play: 'Your browser cannot play this video.',
+    credits: 'Credits',
+    next: 'Next project',
+  },
+  notFound: {
+    title: 'Page not found',
+    headline: ['Page', 'not found.'],
+    body: 'The address may have changed or never existed.',
+    home: 'Go to the home page',
+  },
+};
+
+const es: typeof en = {
+  title: 'LSTR LAB — Creative technologist en Madrid',
+  description:
+    'Portfolio de Lester, creative technologist en Madrid: moda, retail, desarrollo asistido por IA y web interactiva.',
+  skip: 'Saltar al contenido',
+  nav: { label: 'Principal', work: 'Trabajo', about: 'Perfil', contact: 'Contacto' },
+  language: 'Idioma',
+  cv: 'CV',
+  cvLabel: 'Descargar CV (PDF)',
+  place: 'Madrid, ES — Laboratorio creativo independiente',
+  lead: 'Experiencias digitales en la intersección entre moda, IA y tecnología interactiva.',
+  available: 'Disponible para trabajar',
+  where: '2027 — Madrid / Remoto',
+  selected: 'Trabajo seleccionado',
+  concept: 'Concepto',
+  about: {
+    title: 'Perfil',
+    place: 'Lester — Madrid, España',
+    positioning: [
+      'Creative Technologist',
+      'Desarrollo asistido por IA',
+      'Experiencias digitales interactivas',
+      'Innovación en moda y retail',
+    ],
+    body: [
+      'Soy Lester, creative technologist en Madrid. Exploro el punto de encuentro entre moda, retail, inteligencia artificial y desarrollo interactivo.',
+      'En LSTR LAB, mi laboratorio creativo independiente, desarrollo experiencias digitales, entornos inmersivos y sistemas de simulación.',
+      'Mi experiencia en tienda física en Decathlon, mi formación en Marketing y Comunicación de Moda y Lujo en Vogue College y mi aprendizaje de desarrollo web determinan cómo planteo un producto digital.',
+      'Me interesa sobre todo conectar la tecnología creativa con experiencias de consumo reales y oportunidades de negocio.',
+      'Ahora mismo estoy disponible para puestos junior, proyectos freelance y colaboraciones creativas.',
+    ],
+    applied: 'Aplicado en los proyectos',
+    background: 'De la tienda y los estudios',
+    learning: 'Aún aprendiendo',
+    tools: 'Herramientas usadas en los proyectos',
+  },
+  contact: {
+    title: 'Contacto',
+    headline: ['Construyamos', 'algo.'],
+    place: 'Madrid / Remoto',
+    download: 'Descargar CV',
+    newTab: 'se abre en otra pestaña',
+  },
+  footer: {
+    note: 'Proyectos independientes de iniciativa propia. Cold Culture, FOOTDISTRICT y cualquier otra marca mostrada pertenecen a sus titulares; LSTR LAB no tiene relación con ellas.',
+    top: 'Volver arriba',
+  },
+  project: {
+    back: 'Todo el trabajo',
+    category: 'Categoría',
+    status: 'Estado',
+    year: 'Año',
+    links: 'Enlaces',
+    demo: 'Abrir demo',
+    repo: 'Código fuente',
+    overview: 'Resumen',
+    role: 'Mi papel',
+    challenge: 'Reto',
+    direction: 'Dirección creativa',
+    process: 'Proceso de desarrollo',
+    technologies: 'Tecnologías',
+    undecided: 'Aún por decidir',
+    features: 'Estado del desarrollo',
+    implemented: 'Implementado',
+    experimental: 'Experimental',
+    planned: 'Previsto',
+    performance: 'Rendimiento y optimización',
+    outcome: 'Resultado y aprendizajes',
+    gallery: 'Galería',
+    play: 'Tu navegador no puede reproducir este vídeo.',
+    credits: 'Créditos',
+    next: 'Siguiente proyecto',
+  },
+  notFound: {
+    title: 'Página no encontrada',
+    headline: ['Página no', 'encontrada.'],
+    body: 'La dirección puede haber cambiado o no haber existido nunca.',
+    home: 'Ir a la portada',
+  },
+};
+
+export const ui = { en, es };

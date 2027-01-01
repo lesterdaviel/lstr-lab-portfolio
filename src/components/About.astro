@@ -1,0 +1,32 @@
+---
+import { capabilities, tools } from '../data/site';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].about;
+const groups = [[t.applied, capabilities.applied], [t.background, capabilities.background], [t.learning, capabilities.learning]] as const;
+---
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="section-head">
+    <h2 id="about-title">{t.title}</h2>
+    <p>{t.place}</p>
+  </div>
+  <ul class="positioning">
+    {t.positioning.map((line) => <li>{line}</li>)}
+  </ul>
+  <div class="about-body">
+    {t.body.map((p) => <p>{p}</p>)}
+  </div>
+  <div class="capabilities">
+    {groups.map(([title, items]) => (
+      <div>
+        <h3>{title}</h3>
+        <ul>{items.map((c) => <li>{c[lang]}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="toolbox">
+    <h3>{t.tools}</h3>
+    <p>{tools.join(', ')}</p>
+  </div>
+</section>

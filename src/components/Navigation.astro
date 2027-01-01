@@ -1,0 +1,12 @@
+---
+import { href, ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].nav;
+const items = [['#work', t.work], ['#about', t.about], ['#contact', t.contact]] as const;
+---
+<nav aria-label={t.label}>
+  <ul class="nav">
+    {items.map(([to, label]) => <li><a href={href(lang, to)}>{label}</a></li>)}
+  </ul>
+</nav>

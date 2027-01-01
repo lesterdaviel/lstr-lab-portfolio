@@ -1,0 +1,107 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import Arrow from './Arrow.astro';
+import Pic from './Pic.astro';
+import ProjectCard from './ProjectCard.astro';
+import ProjectGallery from './ProjectGallery.astro';
+import VideoPlayer from './VideoPlayer.astro';
+
+interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'>; lang: Lang }
+const { project, next, lang } = Astro.props;
+const { name, year, cover, gallery, video, technologies, links, credits } = project.data;
+const text = project.data[lang];
+const t = ui[lang].project;
+const newTab = ui[lang].contact.newTab;
+
+const before = [[t.overview, text.overview], [t.role, text.role], [t.challenge, text.challenge], [t.direction, text.direction]] as const;
+const states = (['implemented', 'experimental', 'planned'] as const).filter((s) => text.features[s].length > 0);
+const external = [[t.demo, links.demo], [t.repo, links.repo]].filter(([, url]) => url);
+---
+<article class="case">
+  <h1 class="display fit" style={`--chars:${name.length}`}>{name}</h1>
+
+  <dl class="facts">
+    <div><dt>{t.category}</dt><dd>{text.category}</dd></div>
+    <div><dt>{t.status}</dt><dd>{text.status}</dd></div>
+    <div><dt>{t.year}</dt><dd>{year}</dd></div>
+    {external.length > 0 && (
+      <div>
+        <dt>{t.links}</dt>
+        {external.map(([label, url]) => <dd><a class="hit" href={url} target="_blank" rel="noopener">{label} <span class="sr">({newTab})</span><Arrow /></a></dd>)}
+      </div>
+    )}
+  </dl>
+
+  <figure class="case-cover">
+    <div class="frame" style={`--ratio:${16 / 9};view-transition-name:work-${project.id}`}>
+      <Pic src={cover.src} alt={cover[lang]} ratio={16 / 9} widths={[480, 800, 1200, 1600, 2000, 2400]} sizes="95vw" priority />
+    </div>
+    {text.notice && <figcaption>{text.notice}</figcaption>}
+  </figure>
+
+  {before.map(([title, body]) => (
+    <section class="row">
+      <h2>{title}</h2>
+      <div class="prose">{body.map((p) => <p>{p}</p>)}</div>
+    </section>
+  ))}
+
+  <section class="row">
+    <h2>{t.process}</h2>
+    <ol class="steps">{text.process.map((step) => <li>{step}</li>)}</ol>
+  </section>
+
+  <section class="row">
+    <h2>{t.technologies}</h2>
+    <ul class="tech">{(technologies.length ? technologies : [t.undecided]).map((x) => <li>{x}</li>)}</ul>
+  </section>
+
+  <section class="row">
+    <h2>{t.features}</h2>
+    <div class="states">
+      {states.map((s) => (
+        <div>
+          <h3>{t[s]}</h3>
+          <ul>{text.features[s].map((f) => <li>{f}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {[[t.performance, text.performance], [t.outcome, text.outcome]].map(([title, body]) => (
+    <section class="row">
+      <h2>{title}</h2>
+      <div class="prose">{(body as string[]).map((p) => <p>{p}</p>)}</div>
+    </section>
+  ))}
+
+  {video && <VideoPlayer video={video} lang={lang} />}
+  {gallery.length > 0 && <ProjectGallery items={gallery} lang={lang} />}
+
+  {external.length > 0 && (
+    <section class="row">
+      <h2>{t.links}</h2>
+      <ul class="links">
+        {external.map(([label, url]) => (
+          <li><a href={url} target="_blank" rel="noopener">{label} <span class="sr">({newTab})</span><Arrow /></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {credits && (
+    <section class="row">
+      <h2>{t.credits}</h2>
+      <p class="credits">{credits[lang]}</p>
+    </section>
+  )}
+</article>
+
+<section class="section next" aria-labelledby="next-title">
+  <div class="section-head">
+    <h2 id="next-title">{t.next}</h2>
+    <p>{String(next.data.order).padStart(2, '0')}</p>
+  </div>
+  <ProjectCard project={next} lang={lang} wide />
+</section>

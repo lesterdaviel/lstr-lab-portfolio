@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { asset, ui, type Lang } from '../i18n/ui';
+
+interface Props { video: NonNullable<CollectionEntry<'projects'>['data']['video']>; lang: Lang }
+const { video, lang } = Astro.props;
+const poster = await getImage({ src: video.poster, format: 'webp', width: video.width, quality: 72 });
+---
+<figure class="video">
+  <video controls playsinline muted preload="none" poster={poster.src} width={video.width} height={video.height} aria-label={video[lang]}>
+    <source src={asset(video.src)} type="video/mp4" />
+    {ui[lang].project.play}
+  </video>
+  <figcaption aria-hidden="true">{video[lang]}</figcaption>
+</figure>

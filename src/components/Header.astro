@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+import { asset, href, langs, ui, type Lang } from '../i18n/ui';
+import Arrow from './Arrow.astro';
+import Navigation from './Navigation.astro';
+
+interface Props {
+  lang: Lang;
+  /** Ruta de la página sin idioma ni base: '', 'work/lifesim/' */
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = ui[lang];
+---
+<header class="header">
+  <div class="bar">
+    <a class="brand" href={href(lang)}>{site.brand}</a>
+    <Navigation lang={lang} />
+  </div>
+  <div class="meta">
+    {path === ''
+      ? <p>{t.place}</p>
+      : <a class="hit" href={href(lang, '#work')}><Arrow to="left" /> {t.project.back}</a>}
+    <div class="tools">
+      <div role="group" aria-label={t.language}>
+        {langs.map((l, i) => (
+          <Fragment>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            <a class="hit" href={href(l, path)} hreflang={l} lang={l} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}<span class="sr"> – {l === 'en' ? 'English' : 'Español'}</span></a>
+          </Fragment>
+        ))}
+      </div>
+      {site.cv && <a class="hit" href={asset(site.cv)} download aria-label={t.cvLabel}>{t.cv} <Arrow to="down" /></a>}
+    </div>
+  </div>
+</header>

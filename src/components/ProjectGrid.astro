@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props { projects: CollectionEntry<'projects'>[]; lang: Lang }
+const { projects, lang } = Astro.props;
+---
+<section id="work" class="section" aria-labelledby="work-title">
+  <div class="section-head">
+    <h2 id="work-title">{ui[lang].selected}</h2>
+    <p>01 — {String(projects.length).padStart(2, '0')}</p>
+  </div>
+  <div class="grid">
+    {projects.map((project, i) => <ProjectCard project={project} lang={lang} priority={i === 0} />)}
+  </div>
+</section>

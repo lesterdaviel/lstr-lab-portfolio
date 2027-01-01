@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import About from '../../components/About.astro';
+import Contact from '../../components/Contact.astro';
+import Hero from '../../components/Hero.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { capabilities, site } from '../../data/site';
+import { href, langs, ui } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: new URL(href('en'), Astro.site).href,
+  jobTitle: 'Creative Technologist',
+  description: t.description,
+  homeLocation: { '@type': 'City', name: 'Madrid', addressCountry: 'ES' },
+  sameAs: [site.github, site.linkedin].filter(Boolean),
+  knowsAbout: capabilities.applied.map((c) => c[lang]),
+};
+---
+<Base lang={lang} path="" title={t.title} description={t.description} jsonLd={jsonLd}>
+  <Hero lang={lang} />
+  <ProjectGrid projects={projects} lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</Base>

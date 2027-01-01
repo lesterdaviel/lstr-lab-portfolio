@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import Pic from './Pic.astro';
+
+interface Props { items: CollectionEntry<'projects'>['data']['gallery']; lang: Lang }
+const { items, lang } = Astro.props;
+// La primera imagen va a todo el ancho si sobra una al emparejar.
+const wide = (i: number) => items.length % 2 === 1 && i === 0;
+---
+<section class="gallery" aria-label={ui[lang].project.gallery}>
+  {items.map((item, i) => (
+    <figure class:list={[wide(i) && 'full']} data-reveal>
+      <Pic src={item.src} alt={item[lang]} widths={wide(i) ? [640, 1080, 1600, 2400] : [480, 800, 1200, 1600]} sizes={wide(i) ? '95vw' : '(max-width: 599px) calc(100vw - 32px), 47vw'} />
+      <figcaption aria-hidden="true">{item[lang]}</figcaption>
+    </figure>
+  ))}
+</section>
