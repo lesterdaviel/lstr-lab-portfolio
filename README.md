@@ -41,7 +41,7 @@ npm test          # functional checks over dist/ (needs Google Chrome)
 
 **Cambiar imágenes.** Sustituye el archivo conservando el nombre o cambia la ruta en el `.yaml`. Conviene un WebP o PNG de 2400 px de ancho. `coverWide` es el recorte panorámico opcional de la portada en escritorio y `coverSmall`, el de móvil (4:3).
 
-**SHAKEDABLOCKKK.** Su imagen es provisional y la web lo indica. Cuando haya material real: cambia `cover.src`, borra los dos campos `notice` y quita `concept: true`.
+**SHAKEDABLOCKKK.** Las capturas son reales, pero sin la foto del concierto: falta el permiso para publicarla y los dos campos `notice` lo indican. Cuando lo haya, sustituye `poster.webp`, `poster-wide.webp`, `poster-small.webp` y `mobile.webp` en `src/assets/work/shakedablockkk/` y cambia los `notice`. Cuando esa web esté en línea, añade `links.demo`.
 
 **Cambiar el CV.** Sustituye `public/cv/lester-gutierrez-cv.pdf`. Si cambias el nombre del archivo, actualiza `cv` en `src/data/site.ts`.
 

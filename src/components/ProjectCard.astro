@@ -17,7 +17,7 @@ const ratio = wide ? 2.1 : { 1: 975 / 282, 2: 484 / 240, 3: 484 / 240, 4: 484 / 
   <a href={href(lang, `work/${project.id}/`)}>
     <div class="frame" style={`--ratio:${ratio};view-transition-name:work-${project.id}`}>
       <Pic
-        src={full && !wide ? coverWide ?? cover.src : cover.src}
+        src={wide && layout === 'full' ? cover.src : coverWide ?? cover.src}
         alt={cover[lang]}
         ratio={ratio}
         widths={full ? [800, 1200, 1600, 2000, 2400] : [480, 720, 960, 1280]}

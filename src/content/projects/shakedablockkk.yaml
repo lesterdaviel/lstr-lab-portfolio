@@ -2,64 +2,116 @@ order: 5
 name: SHAKEDABLOCKKK
 year: '2027'
 layout: half
-concept: true
 cover:
-  src: ../../assets/work/shakedablockkk/concept.webp
-  en: 'Provisional concept image: a white light breaking through deep blue smoke.'
-  es: 'Imagen conceptual provisional: una luz blanca que atraviesa humo azul intenso.'
+  src: ../../assets/work/shakedablockkk/poster.webp
+  en: 'Opening screen of the website: SHAKEDABLOCKKK in worn off-white letters on black, with the word Afrika in red brushwork and a red listen button.'
+  es: 'Pantalla inicial de la web: SHAKEDABLOCKKK en letras claras y gastadas sobre negro, con la palabra Afrika en trazo rojo y un botón rojo para escuchar.'
+coverWide: ../../assets/work/shakedablockkk/poster-wide.webp
+coverSmall: ../../assets/work/shakedablockkk/poster-small.webp
+gallery:
+  - src: ../../assets/work/shakedablockkk/story.webp
+    en: 'The story section moves to paper: a short biography, three milestones and the link to Spotify. The site is in Spanish.'
+    es: 'La trayectoria pasa al papel: una biografía breve, tres momentos y el enlace a Spotify.'
+  - src: ../../assets/work/shakedablockkk/mobile.webp
+    en: 'Cover and story on a phone screen.'
+    es: 'Portada y trayectoria en una pantalla de móvil.'
+  - src: ../../assets/work/shakedablockkk/booking.webp
+    en: 'The booking form drafts the email and the visitor sends it. Sample data.'
+    es: 'El formulario de contratación prepara el correo y lo envía el visitante. Datos de ejemplo.'
+technologies: [HTML, CSS, JavaScript, Sharp, Playwright]
 en:
   category: Digital Storytelling & Music Experience
-  status: Concept, nothing built yet
-  summary: 'Concept for an interactive music experience rooted in urban culture. Creative direction stage: there is no demo or public code yet.'
-  notice: 'Provisional image made for this page. It will be replaced when the project has real material.'
+  status: Independent concept, new version not online yet
+  summary: 'Independent website concept for Shakedablockkk, an artist from Pan Bendito, Madrid: one page to read the story, listen on Spotify and prepare a booking.'
+  notice: 'Independent concept, not the artist’s official website. Real captures of the site, with the concert photo turned off until its use is authorised.'
   overview:
-    - 'SHAKEDABLOCKKK is a concept for a music experience on the web: a place where tracks, neighbourhood and image are explored together instead of played from a list.'
-    - 'This page documents an idea in its first stage. There is no demo, no released music and no finished identity.'
+    - 'A one-page website for Shakedablockkk, an artist from Pan Bendito, in the south of Madrid. It answers three questions: who this is, where to listen and how to book.'
+    - 'It is an independent project, not commissioned by the artist, and the footer says it is not the official site.'
   role:
-    - 'Concept and creative direction.'
+    - 'Concept, art direction and editing of the content.'
+    - 'I write the code with the help of AI. The decisions are mine: what stays on the page, what goes and how it has to look.'
   challenge:
-    - 'Most music pages are a player with a cover. I want to find out whether a story told through sound and place can hold attention without becoming a video.'
+    - 'The concert photo was a video still, only 529 pixels wide. Enlarged to full screen, it looked blurred.'
+    - 'The other question was how much to show. An earlier version also had a discography, a photo archive and a walk through the neighbourhood.'
   direction:
-    - 'Night, saturated blue and a single light source. Figures that are guessed at more than shown.'
-    - 'Urban culture treated from the inside: real streets and real codes, without the usual postcard.'
+    - 'A gig poster printed in two inks: black, red and paper. The name takes the space, in condensed letters with worn ink.'
+    - 'The cover is night, the story moves to paper and booking returns to black.'
   process:
-    - 'Now: references, tone and a first visual direction.'
-    - 'Next: a short script with one track and one place.'
-    - 'After that: an interactive prototype to check whether the idea works.'
+    - 'A first version with music, live shows, story and booking.'
+    - 'A new cover, treated as a printed poster.'
+    - 'Discography, photo archive and a walk through Pan Bendito, built and tested.'
+    - 'A cut: only the cover, the story with Spotify and booking remain.'
+  decisions:
+    - title: 'Halftone instead of retouching'
+      body: 'The concert photo is printed as dots at its final size. Low resolution becomes texture, and nothing is added that was not in the image.'
+    - title: 'No framework'
+      body: 'HTML, CSS and 1.1 KB of compressed JavaScript. All the content can be read without JavaScript.'
+    - title: 'A form that sends nothing'
+      body: 'It checks the fields and drafts an email. The visitor sends it from their own app, so the site receives no data.'
   features:
+    implemented:
+      - 'Cover with a name that enters line by line'
+      - 'Story with links to Spotify and Instagram'
+      - 'Booking form that drafts the email'
+      - 'Reduced motion and keyboard navigation'
     planned:
-      - 'Visual identity'
-      - 'Script for a first chapter'
-      - 'Interactive prototype with sound'
+      - 'Permission to use the concert photo'
+      - 'The artist’s confirmation of the biography'
+      - 'Publishing this version'
+      - 'Testing on physical phones'
   performance:
-    - 'Nothing to measure yet. The starting conditions are that sound never plays by itself and that the piece must work on a phone.'
+    - 'Lighthouse gives 100 in all four categories, on mobile and desktop. On mobile the main content appears in about one second and the whole page weighs 219 KB.'
+    - 'These are lab measurements on a desktop computer with an emulated phone.'
   outcome:
-    - 'Pending. This section will be written when there is something to test.'
+    - 'A finished page that passes its 21 automated tests. This version is not online yet: the photo permission and the artist’s confirmation are pending.'
+    - 'What I learned: a limitation in the material can set the direction. The poster exists because the photo was too small.'
+  labels:
+    planned: 'Not done yet'
 es:
   category: Narrativa digital y experiencia musical
-  status: Concepto, aún sin desarrollo
-  summary: 'Concepto de experiencia musical interactiva ligada a la cultura urbana. En fase de dirección creativa: aún no hay demo ni código público.'
-  notice: 'Imagen provisional hecha para esta página. Se sustituirá cuando el proyecto tenga material real.'
+  status: Concepto independiente, nueva versión sin publicar
+  summary: 'Concepto web independiente para Shakedablockkk, artista de Pan Bendito (Madrid): una página para conocer su historia, escuchar y preparar una contratación.'
+  notice: 'Concepto independiente, no es la web oficial del artista. Capturas reales de la web, con la foto del concierto desactivada hasta tener autorización.'
   overview:
-    - 'SHAKEDABLOCKKK es un concepto de experiencia musical en la web: un lugar donde los temas, el barrio y la imagen se exploran juntos en vez de sonar en una lista.'
-    - 'Esta página documenta una idea en su primera fase. No hay demo, música publicada ni identidad terminada.'
+    - 'Una web de una sola página para Shakedablockkk, artista de Pan Bendito, al sur de Madrid. Responde a tres preguntas: quién es, dónde escuchar su música y cómo contratar un concierto.'
+    - 'Es un proyecto independiente, sin encargo del artista, y el pie de la web indica que no es la oficial.'
   role:
-    - 'Concepto y dirección creativa.'
+    - 'Concepto, dirección de arte y edición del contenido.'
+    - 'Escribo el código con ayuda de IA. Las decisiones son mías: qué se queda en la página, qué sale y qué aspecto debe tener.'
   challenge:
-    - 'Casi todas las páginas de música son un reproductor con una portada. Quiero averiguar si una historia contada con sonido y lugar puede mantener la atención sin convertirse en un vídeo.'
+    - 'La foto del concierto era un fotograma de vídeo de solo 529 píxeles de ancho. Ampliada a pantalla completa, se veía borrosa.'
+    - 'La otra pregunta era cuánto enseñar. Una versión anterior tenía además discografía, archivo de fotos y un recorrido por el barrio.'
   direction:
-    - 'Noche, azul saturado y una sola fuente de luz. Figuras que se intuyen más de lo que se ven.'
-    - 'Cultura urbana tratada desde dentro: calles y códigos reales, sin la postal de siempre.'
+    - 'Un cartel de concierto impreso a dos tintas: negro, rojo y papel. El nombre ocupa el espacio, en letras condensadas con la tinta gastada.'
+    - 'La portada es de noche, la trayectoria pasa al papel y la contratación vuelve al negro.'
   process:
-    - 'Ahora: referencias, tono y una primera dirección visual.'
-    - 'Después: un guion corto con un tema y un lugar.'
-    - 'Más adelante: un prototipo interactivo para comprobar si la idea funciona.'
+    - 'Una primera versión con música, directos, trayectoria y contratación.'
+    - 'Una portada nueva, tratada como un cartel impreso.'
+    - 'Discografía, archivo de fotos y un recorrido por Pan Bendito, construidos y probados.'
+    - 'Un recorte: solo quedan la portada, la trayectoria con Spotify y la contratación.'
+  decisions:
+    - title: 'Trama en vez de retoque'
+      body: 'La foto del concierto se imprime con puntos a su tamaño final. La baja resolución se vuelve textura y no se añade nada que no estuviera en la imagen.'
+    - title: 'Sin framework'
+      body: 'HTML, CSS y 1,1 KB de JavaScript comprimido. Todo el contenido se puede leer sin JavaScript.'
+    - title: 'Un formulario que no envía nada'
+      body: 'Revisa los campos y prepara un correo. El visitante lo envía desde su aplicación, así que la web no recibe datos.'
   features:
+    implemented:
+      - 'Portada con el nombre que entra línea a línea'
+      - 'Trayectoria con enlaces a Spotify e Instagram'
+      - 'Formulario de contratación que prepara el correo'
+      - 'Movimiento reducido y navegación con teclado'
     planned:
-      - 'Identidad visual'
-      - 'Guion de un primer capítulo'
-      - 'Prototipo interactivo con sonido'
+      - 'Permiso para usar la foto del concierto'
+      - 'Confirmación de la biografía por parte del artista'
+      - 'Publicar esta versión'
+      - 'Pruebas en teléfonos físicos'
   performance:
-    - 'Todavía no hay nada que medir. Las condiciones de partida son que el sonido nunca empiece solo y que la pieza funcione en un móvil.'
+    - 'Lighthouse da 100 en las cuatro categorías, en móvil y escritorio. En móvil, el contenido principal aparece en torno a un segundo y toda la página pesa 219 KB.'
+    - 'Son medidas de laboratorio, hechas en un ordenador de sobremesa con un teléfono emulado.'
   outcome:
-    - 'Pendiente. Este apartado se escribirá cuando haya algo que probar.'
+    - 'Una página terminada que pasa sus 21 pruebas automáticas. Esta versión aún no está en línea: faltan el permiso de la foto y la confirmación del artista.'
+    - 'Lo que aprendí: una limitación del material puede marcar la dirección. El cartel existe porque la foto era demasiado pequeña.'
+  labels:
+    planned: 'Aún sin hacer'
