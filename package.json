@@ -1,0 +1,25 @@
+{
+  "name": "lstr-lab-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.8",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "description": "Portfolio of LSTR LAB, independent creative lab in Madrid."
+}
