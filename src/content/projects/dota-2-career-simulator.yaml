@@ -50,7 +50,7 @@ en:
     - 'No career is guaranteed. Most players never reach the top tier, and the circuit keeps signing, promoting and dissolving teams whether you are in it or not.'
   role:
     - 'I designed the simulation: the rules of a career, the economy, the calendar, the tone and the visual direction of the interface.'
-    - 'Development is AI-assisted. I define what each system must do, play the builds, read the simulated data and decide what to correct.'
+    - 'I write the code with the help of AI. The decisions are mine: I define each system, play the builds, read the simulated data and decide what to correct.'
   challenge:
     - 'A career game has to be fair without being predictable. If effort always pays, there is no tension; if luck decides everything, decisions do not matter.'
     - 'It also has to explain itself. Each season produces dozens of figures, and the player needs to understand which ones matter before signing or changing a training plan.'
@@ -128,7 +128,7 @@ es:
     - 'Ninguna carrera está garantizada. La mayoría de los jugadores no llega al primer nivel, y el circuito sigue fichando, ascendiendo y disolviendo equipos, estés o no en él.'
   role:
     - 'Diseñé la simulación: las reglas de una carrera, la economía, el calendario, el tono y la dirección visual de la interfaz.'
-    - 'El desarrollo es asistido por IA. Defino qué debe hacer cada sistema, juego las versiones, leo los datos simulados y decido qué corregir.'
+    - 'Escribo el código con ayuda de IA. Las decisiones son mías: defino cada sistema, juego las versiones, leo los datos simulados y decido qué corregir.'
   challenge:
     - 'Un juego de carrera tiene que ser justo sin ser previsible. Si el esfuerzo siempre compensa, no hay tensión; si todo lo decide la suerte, las decisiones no importan.'
     - 'También tiene que explicarse. Cada temporada genera decenas de cifras, y el jugador necesita entender cuáles importan antes de firmar o cambiar de entrenamiento.'
