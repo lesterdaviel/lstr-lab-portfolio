@@ -6,7 +6,7 @@ export const site = {
   year: '2027',
   github: 'https://github.com/lesterdaviel',
   linkedin: '', // ← pegar aquí la URL real de LinkedIn
-  email: '', // ← opcional
+  email: 'glester872@gmail.com', // público: también aparece en el CV
   cv: 'cv/lester-gutierrez-cv.pdf', // archivo dentro de /public
 };
 

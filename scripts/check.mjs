@@ -39,7 +39,7 @@ await Promise.all(widths.map((width) => check(`${width}px: ${pages.length + 1} p
       dupIds: [...document.querySelectorAll('[id]')].map((e) => e.id).filter((id, i, a) => a.indexOf(id) !== i),
       levels: [...document.querySelectorAll('h1,h2,h3')].map((h) => +h.tagName[1]).some((l, i, a) => i && l - a[i - 1] > 1),
       hashes: [...document.querySelectorAll('a[href^="#"]')].filter((a) => !document.querySelector(a.getAttribute('href'))).length,
-      hrefs: [...document.querySelectorAll('a[href]:not([href^="#"]), link[href]')].map((a) => a.href),
+      hrefs: [...document.querySelectorAll('a[href]:not([href^="#"], [href^="mailto:"]), link[href]')].map((a) => a.href),
     }));
     if (r.over > 0 || r.clipped.length || r.h1 !== 1 || r.noAlt || r.dupIds.length || r.levels || r.hashes) problems.push(`${path} ${JSON.stringify({ ...r, hrefs: undefined })}`);
     for (const h of r.hrefs) (h.startsWith(root) ? links : /^http/.test(h) ? external : links).add(h.split('#')[0]);
