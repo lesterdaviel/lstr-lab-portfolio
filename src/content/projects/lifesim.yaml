@@ -1,7 +1,7 @@
 order: 4
 name: LIFE//SIM
 year: '2026'
-layout: full
+layout: half
 state: development
 cover:
   src: ../../assets/work/lifesim/ribera.webp
@@ -38,6 +38,7 @@ proof:
 en:
   category: Game Development & Simulation Systems
   short: Game design and direction
+  cardDescription: 'Pixel-art life simulator where you can work, build relationships and cross the city by metro.'
   summary: 'Life simulation in the browser: a pixel-art city with routines, money, housing, work, relationships and a metro that takes time. Public alpha.'
   overview:
     - 'LIFE//SIM is a life simulation that runs in the browser. You arrive in a fictional Spanish city at eighteen and decide how to spend your hours: study, look for work, rent a room, see people or sit by the river.'
@@ -79,6 +80,7 @@ en:
 es:
   category: Desarrollo de videojuegos y sistemas de simulación
   short: Diseño del juego y dirección
+  cardDescription: 'Simulador de vida en pixel art donde puedes trabajar, relacionarte y recorrer la ciudad en metro.'
   summary: 'Simulación de vida en el navegador: una ciudad en pixel art con rutinas, dinero, vivienda, trabajo, relaciones y metro. Alfa pública.'
   overview:
     - 'LIFE//SIM es una simulación de vida que funciona en el navegador. Llegas con dieciocho años a una ciudad española ficticia y decides en qué gastas las horas: estudiar, buscar trabajo, alquilar una habitación, ver a gente o sentarte junto al río.'

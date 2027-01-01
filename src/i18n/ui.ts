@@ -25,7 +25,11 @@ const en = {
   getInTouch: 'Get in touch',
   available: 'Available for work',
   selected: 'Selected Work',
+  selectedIntro: 'Four cases. Start with Cold Culture for retail; with Fuencarral for 3D.',
   lab: 'Laboratory',
+  labIntro: 'Independent experiments in digital storytelling, simulation and interactive architecture.',
+  featured: 'Featured project',
+  viewCase: 'View case',
   states: { live: 'Online', development: 'In development', concept: 'Concept', experimental: 'Experimental' },
   seal: 'Independent concept, not commissioned by the brand',
   about: {
@@ -107,7 +111,11 @@ const es: typeof en = {
   getInTouch: 'Contactar',
   available: 'Disponible para trabajar',
   selected: 'Trabajo seleccionado',
+  selectedIntro: 'Cuatro casos. Empieza por Cold Culture si buscas retail; por Fuencarral si buscas 3D.',
   lab: 'Laboratorio',
+  labIntro: 'Experimentos independientes de narrativa digital, simulación y arquitectura interactiva.',
+  featured: 'Proyecto destacado',
+  viewCase: 'Ver caso',
   states: { live: 'En línea', development: 'En desarrollo', concept: 'Concepto', experimental: 'Experimental' },
   seal: 'Concepto independiente, no encargado por la marca',
   about: {

@@ -8,7 +8,6 @@ cover:
   src: ../../assets/work/cold-culture/interior.webp
   en: 'Interior of the virtual store: garment rails, cast-iron columns and a red display table in front of a concrete wall.'
   es: 'Interior de la tienda virtual: percheros, columnas de fundición y una mesa roja delante de un muro de hormigón.'
-coverWide: ../../assets/work/cold-culture/interior-wide.webp
 gallery:
   - src: ../../assets/work/cold-culture/facade.webp
     en: 'Street view of the red shopfront at number 41, with the door open to the store.'
@@ -33,6 +32,7 @@ proof:
 en:
   category: Immersive Retail Experience
   short: Concept, spatial direction and review
+  cardDescription: 'A walkable 3D store, designed as a concept for a streetwear brand.'
   summary: 'Independent retail concept: a walkable 3D recreation of a store at Fuencarral 41, Madrid, from building model to garment rail, in the browser.'
   overview:
     - 'Cold Culture is an independent concept for a streetwear store at Calle de Fuencarral 41, in Madrid. The visitor starts with the building as an architectural model, comes down to the street, crosses the shopfront and ends up in front of the clothes.'
@@ -72,6 +72,7 @@ en:
 es:
   category: Experiencia de retail inmersiva
   short: Concepto, dirección espacial y revisión
+  cardDescription: 'Tienda 3D navegable de concepto para una marca de streetwear.'
   summary: 'Concepto independiente de retail: recreación 3D de una tienda en Fuencarral 41, Madrid, de la maqueta del edificio al perchero, en el navegador.'
   overview:
     - 'Cold Culture es un concepto independiente para una tienda de streetwear en la calle de Fuencarral 41, en Madrid. La visita empieza con el edificio como maqueta, baja a la calle, cruza la fachada y termina delante de la ropa.'

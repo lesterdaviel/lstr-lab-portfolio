@@ -8,6 +8,8 @@ const text = z.object({
   category: z.string(),
   /** Mi papel en una línea, para la tarjeta y los datos de la ficha. */
   short: z.string(),
+  /** Una o dos líneas bajo el título en la portada. `summary` queda para buscadores y redes. */
+  cardDescription: z.string(),
   /** Meta description: máximo 160 caracteres. */
   summary: z.string().max(160),
   overview: z.array(z.string()),
@@ -41,15 +43,14 @@ const projects = defineCollection({
       /** Titular en varias líneas cuando el nombre es largo. */
       headline: z.array(z.string()).optional(),
       year: z.string(),
+      /** Ancho en la portada. `full` es el proyecto destacado. */
       layout: z.enum(['full', 'half']),
       /** true = sección «Laboratorio» en lugar de «Trabajo seleccionado». */
       lab: z.boolean().default(false),
       state: z.enum(['live', 'development', 'concept', 'experimental']),
-      /** true = sello «Concepto independiente, no encargado por la marca» sobre la imagen. */
+      /** true = aviso «Concepto independiente, no encargado por la marca»: bajo los datos en la portada, sobre la imagen en la ficha. */
       seal: z.boolean().default(false),
       cover: picture,
-      /** Recorte panorámico opcional para la portada en escritorio. */
-      coverWide: image().optional(),
       /** Recorte propio en móvil (4:3), para la portada y la ficha. */
       coverSmall: image().optional(),
       gallery: z.array(picture).default([]),

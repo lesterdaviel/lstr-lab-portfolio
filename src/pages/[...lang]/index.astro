@@ -27,8 +27,8 @@ const jsonLd = {
 ---
 <Base lang={lang} path="" title={t.title} description={t.description} jsonLd={jsonLd}>
   <Hero lang={lang} />
-  <ProjectGrid id="work" title={t.selected} projects={projects.filter((p) => !p.data.lab)} lang={lang} priority />
-  <ProjectGrid id="lab" title={t.lab} projects={projects.filter((p) => p.data.lab)} lang={lang} />
+  <ProjectGrid id="work" title={t.selected} intro={t.selectedIntro} projects={projects.filter((p) => !p.data.lab)} lang={lang} priority />
+  <ProjectGrid id="lab" title={t.lab} intro={t.labIntro} projects={projects.filter((p) => p.data.lab)} lang={lang} />
   <About lang={lang} />
   <Contact lang={lang} />
 </Base>

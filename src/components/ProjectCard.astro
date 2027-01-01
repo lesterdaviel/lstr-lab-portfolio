@@ -1,46 +1,63 @@
 ---
+// Dos variantes: la tarjeta de la portada y, con `wide`, el enlace al siguiente proyecto al final de cada ficha.
 import type { CollectionEntry } from 'astro:content';
 import { href, ui, type Lang } from '../i18n/ui';
 import Arrow from './Arrow.astro';
 import Pic from './Pic.astro';
 
-interface Props { project: CollectionEntry<'projects'>; lang: Lang; priority?: boolean;
-  /** Fuerza el formato a todo el ancho (enlace al siguiente proyecto). */
-  wide?: boolean }
+interface Props { project: CollectionEntry<'projects'>; lang: Lang; priority?: boolean; wide?: boolean }
 const { project, lang, priority, wide } = Astro.props;
-const { order, name, year, layout, lab, state, seal, cover, coverWide, coverSmall, technologies } = project.data;
+const { order, name, year, layout, lab, state, seal, cover, coverSmall, technologies } = project.data;
 const t = ui[lang];
 const text = project.data[lang];
-const full = wide || layout === 'full';
-// Laboratorio: 16:9 sin recortar, para que se vean enteros el edificio y las interfaces.
-const ratio = lab ? 16 / 9 : wide ? 2.1 : full ? 975 / 282 : 2;
-const small = lab || coverSmall ? (coverSmall ? 4 / 3 : 16 / 9) : full ? 4 / 3 : 3 / 2;
+const number = String(order).padStart(2, '0');
+const stack = technologies.slice(0, 3).join(', ');
+const full = !wide && layout === 'full';
+// Laboratorio va a 16:9 también en móvil, para que se vean enteros el edificio y las interfaces.
+const ratio = full ? 21 / 9 : wide && !lab ? 2.1 : 16 / 9;
+const small = lab && !coverSmall ? 16 / 9 : 4 / 3;
 ---
 <article class:list={['card', full && 'full']}>
   <a href={href(lang, `work/${project.id}/`)}>
     <div class="frame" style={`--ratio:${ratio};--small:${small}`} data-reveal>
       <Pic
-        src={(!wide && coverWide) || cover.src}
+        src={cover.src}
         alt={cover[lang]}
         ratio={ratio}
-        widths={full ? [800, 1200, 1600, 2000, 2400] : [480, 720, 960, 1280]}
-        sizes={full ? '95vw' : '47vw'}
+        widths={full || wide ? [800, 1200, 1600, 2000, 2400] : [480, 720, 960, 1280, 1600]}
+        sizes={full || wide ? '95vw' : '47vw'}
         small={{ src: coverSmall ?? cover.src, ratio: small }}
         priority={priority}
       />
-      {seal && <p class="seal">{t.seal}</p>}
+      {wide && seal && <p class="seal">{t.seal}</p>}
     </div>
-    <div class="caption">
-      <div>
-        <h3><span class="num">{String(order).padStart(2, '0')}</span> <span class="name">{name}</span></h3>
-        <p class="state"><span class="strong">{t.states[state]}</span>, {year}</p>
-      </div>
-      <div class="data">
+    {wide ? (
+      <div class="caption">
+        <div>
+          <h3><span class="num">{number}</span> <span class="name">{name}</span></h3>
+          <p class="state"><span class="strong">{t.states[state]}</span>, {year}</p>
+        </div>
         <p class="category">{text.category}</p>
         <p class="part"><span class="sr">{t.project.role}: </span>{text.short}</p>
-        <p class="stack"><span class="sr">{t.project.technologies}: </span>{technologies.slice(0, 3).join(', ')}</p>
+        <p class="stack"><span class="sr">{t.project.technologies}: </span>{stack}</p>
+        <Arrow />
       </div>
-      <Arrow />
-    </div>
+    ) : (
+      <div class="entry">
+        <h3><span class="num">{number}</span> <span class="name">{name}</span></h3>
+        <p class="status">
+          <span class="state">{t.states[state]}</span> <span class="year">{t.project.year} {year}</span>
+          {full && <span class="featured">{t.featured}</span>}
+        </p>
+        <p class="description">{text.cardDescription}</p>
+        <p class="cta">{t.viewCase} <Arrow /></p>
+        <dl class="specs">
+          <dt>{t.project.category}</dt><dd>{text.category}</dd>
+          <dt>{t.project.role}</dt><dd>{text.short}</dd>
+          <dt>{t.project.technologies}</dt><dd>{stack}</dd>
+        </dl>
+        {seal && <p class="legal">{t.seal}</p>}
+      </div>
+    )}
   </a>
 </article>

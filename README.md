@@ -41,9 +41,9 @@ npm test          # functional checks over dist/ (needs Google Chrome)
 
 **Editar un proyecto.** Abre su archivo en `src/content/projects/`. Cada texto está en `en:` y en `es:`. Si falta un campo o la descripción (`summary`) supera 160 caracteres, `npm run build` avisa de cuál.
 
-**Añadir un proyecto.** Copia un archivo `.yaml`, cambia `order`, `name` y los textos, y pon sus imágenes en `src/assets/work/<proyecto>/`. El nombre del archivo es su dirección: `mi-proyecto.yaml` → `/work/mi-proyecto/`. La portada, el menú de siguiente proyecto y el mapa del sitio se actualizan solos. `layout: full` ocupa todo el ancho y `half`, la mitad. `state` es el estado (`live`, `development`, `concept` o `experimental`), `short` es tu papel en una línea y las tres primeras `technologies` salen en la tarjeta. Con `lab: true` el proyecto va a «Laboratorio» y con `seal: true` lleva el sello de concepto independiente. En `proof` van los enlaces donde se comprueban las cifras. Son opcionales `headline` (titular en varias líneas), `systems` y `decisions` (secciones con temas titulados) y `labels` (rótulos propios de la ficha).
+**Añadir un proyecto.** Copia un archivo `.yaml`, cambia `order`, `name` y los textos, y pon sus imágenes en `src/assets/work/<proyecto>/`. El nombre del archivo es su dirección: `mi-proyecto.yaml` → `/work/mi-proyecto/`. La portada, el menú de siguiente proyecto y el mapa del sitio se actualizan solos. `layout: full` ocupa todo el ancho y es el proyecto destacado; `half` ocupa la mitad. `state` es el estado (`live`, `development`, `concept` o `experimental`), `short` es tu papel en una línea, `cardDescription` es la descripción de la portada (una o dos líneas) y las tres primeras `technologies` salen en la tarjeta. Con `lab: true` el proyecto va a «Laboratorio» y con `seal: true` lleva el aviso de concepto independiente. En `proof` van los enlaces donde se comprueban las cifras. Son opcionales `headline` (titular en varias líneas), `systems` y `decisions` (secciones con temas titulados) y `labels` (rótulos propios de la ficha).
 
-**Cambiar imágenes.** Sustituye el archivo conservando el nombre o cambia la ruta en el `.yaml`. Conviene un WebP o PNG de 2400 px de ancho. `coverWide` es el recorte panorámico opcional de la portada en escritorio y `coverSmall`, el de móvil (4:3).
+**Cambiar imágenes.** Sustituye el archivo conservando el nombre o cambia la ruta en el `.yaml`. Conviene un WebP o PNG de 2400 px de ancho. En la portada, el proyecto destacado se recorta a 21:9 y los demás a 16:9; `coverSmall` es el recorte opcional para móvil (4:3).
 
 **SHAKEDABLOCKKK.** Las capturas son reales, pero sin la foto del concierto: falta el permiso para publicarla y los dos campos `notice` lo indican. Cuando lo haya, sustituye `poster.webp`, `poster-small.webp` y `mobile.webp` en `src/assets/work/shakedablockkk/` y cambia los `notice`. Cuando esa web esté en línea, añade `links.demo`.
 
@@ -63,12 +63,12 @@ On a project site (`user.github.io/repository/`) search engines only read the `r
 
 ## Measured results
 
-Lighthouse 13, local production build, 1 January 2027, on a desktop computer that was rendering another job at the time. Mobile figures use Lighthouse's simulated phone and slow 4G network, not a physical device.
+Lighthouse 13, local production build. Home page: 2 January 2027. Other pages: 1 January 2027, on a desktop computer that was rendering another job at the time. Mobile figures use Lighthouse's simulated phone and slow 4G network, not a physical device.
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | Transfer |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Home, mobile | 99 | 100 | 100 | 100 | 1.6 s | 0 | 256 KB |
-| Home, desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 347 KB |
+| Home, mobile | 100 | 100 | 100 | 100 | 0.8 s | 0 | 194 KB |
+| Home, desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 | 244 KB |
 | Cold Culture, mobile | 100 | 100 | 100 | 100 | 1.3 s | 0 | 155 KB |
 | Virtual HQ, mobile | 100 | 100 | 100 | 100 | 1.6 s | 0 | 269 KB |
 | DOTA 2 CAREER SIMULATOR, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 84 KB |

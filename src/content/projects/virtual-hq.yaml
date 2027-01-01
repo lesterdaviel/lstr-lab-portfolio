@@ -1,7 +1,7 @@
 order: 7
 name: VIRTUAL HQ
 year: '2026'
-layout: full
+layout: half
 lab: true
 state: experimental
 cover:
@@ -27,6 +27,7 @@ credits:
 en:
   category: Experimental Architecture & Creative Development
   short: Concept, architecture and review
+  cardDescription: 'Five-level virtual building to explore architecture, lighting and 3D navigation.'
   summary: 'The LSTR LAB virtual building: five floors to explore in the browser, used to test architecture, light, navigation and performance.'
   overview:
     - 'Virtual HQ is the headquarters LSTR LAB does not have. A five-level building with a reception and a floor for each line of work, which you can look at from outside or walk through in first person.'
@@ -65,6 +66,7 @@ en:
 es:
   category: Arquitectura experimental y desarrollo creativo
   short: Concepto, arquitectura y revisión
+  cardDescription: 'Edificio virtual de cinco plantas para explorar arquitectura, iluminación y navegación 3D.'
   summary: 'El edificio virtual de LSTR LAB: cinco plantas que se exploran en el navegador para probar arquitectura, luz, navegación y rendimiento.'
   overview:
     - 'Virtual HQ es la sede que LSTR LAB no tiene. Un edificio de cinco niveles con recepción y una planta para cada línea de trabajo, que se mira desde fuera o se recorre en primera persona.'

@@ -30,6 +30,7 @@ proof:
 en:
   category: Urban Reconstruction & Interactive Web
   short: Criteria, visual direction and street review
+  cardDescription: '691 metres of Calle de Fuencarral rebuilt in 3D, to explore Madrid from the browser.'
   summary: 'A 691-metre stretch of Calle de Fuencarral, Madrid, rebuilt from open geographic data as an interactive architectural model on the web.'
   overview:
     - 'Fuencarral rebuilds the street between Gran Vía and Tribunal as an architectural model you can explore in the browser: 691 metres, 77 buildings and the shops at their feet.'
@@ -67,6 +68,7 @@ en:
 es:
   category: Reconstrucción urbana y web interactiva
   short: Criterio, dirección visual y revisión de la calle
+  cardDescription: '691 metros de la calle Fuencarral reconstruidos en 3D para explorar Madrid desde el navegador.'
   summary: 'Un tramo de 691 metros de la calle de Fuencarral, en Madrid, reconstruido con datos geográficos abiertos como maqueta interactiva en la web.'
   overview:
     - 'Fuencarral reconstruye la calle entre Gran Vía y Tribunal como una maqueta que se explora en el navegador: 691 metros, 77 edificios y los locales de sus bajos.'

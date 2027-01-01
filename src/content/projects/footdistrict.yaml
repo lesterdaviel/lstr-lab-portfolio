@@ -24,6 +24,7 @@ links:
 en:
   category: Digital Fashion & Retail Experience
   short: References, direction and visual correction
+  cardDescription: '3D model of the store at Valverde 35, with a walk through its interior and its sneakers.'
   summary: 'Unofficial 3D study of a sneaker store in Madrid. Architecture, materials, light and product, all written in code and served as one file.'
   overview:
     - 'An unofficial 3D study of the FOOTDISTRICT store at Calle de Valverde 35, in Madrid. It can be seen as a cut-away model, on a guided walk or on foot, and the sneakers can be examined one at a time.'
@@ -64,6 +65,7 @@ en:
 es:
   category: Moda digital y experiencia de retail
   short: Referencias, dirección y corrección visual
+  cardDescription: 'Maqueta 3D de la tienda de Valverde 35, con un recorrido por su interior y sus zapatillas.'
   summary: 'Estudio 3D no oficial de una tienda de zapatillas en Madrid. Arquitectura, materiales, luz y producto, escritos en código y en un solo archivo.'
   overview:
     - 'Un estudio 3D no oficial de la tienda FOOTDISTRICT en la calle de Valverde 35, en Madrid. Se puede ver como maqueta abierta, en un recorrido guiado o a pie, y las zapatillas se pueden examinar una a una.'

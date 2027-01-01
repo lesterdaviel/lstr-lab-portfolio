@@ -58,8 +58,8 @@ await check('Orden, contador y ciclo de proyectos; el simulador de Dota 2 nunca 
   for (const lang of ['', 'es/']) {
     await page.goto(url(lang));
     assert.deepEqual(await slugs(), order);
-    assert.match(await page.textContent('#work .section-head'), /01–04/);
-    assert.match(await page.textContent('#lab .section-head'), /05–07/);
+    assert.match(await page.textContent('#work .projects-head'), /01–04/);
+    assert.match(await page.textContent('#lab .projects-head'), /05–07/);
     for (const [i, slug] of order.entries()) {
       await page.goto(url(`${lang}work/${slug}/`), { waitUntil: 'networkidle' });
       assert.deepEqual(await slugs(), [order[(i + 1) % order.length]]);
@@ -75,18 +75,81 @@ await check(`${links.size} enlaces y archivos internos responden`, async () => {
   const bad = (await Promise.all([...links].map(async (l) => [(await fetch(l)).status, l]))).filter(([s]) => s !== 200);
   assert.deepEqual(bad, []);
 });
-await check('Tarjetas completas, sello en Cold Culture y FOOTDISTRICT, y captura antes del botón de demo', async () => {
+// Estado y año de cada proyecto: cambiarlos en el YAML exige cambiarlos también aquí.
+const cards = [
+  ['cold-culture', 'live', '2026'], ['footdistrict', 'live', '2026'], ['fuencarral', 'development', '2026'], ['lifesim', 'development', '2026'],
+  ['shakedablockkk', 'concept', '2027'], ['dota-2-career-simulator', 'development', '2026'], ['virtual-hq', 'experimental', '2026'],
+];
+const words = {
+  'es/': { live: 'En línea', development: 'En desarrollo', concept: 'Concepto', experimental: 'Experimental', year: 'Año', cta: 'Ver caso', featured: 'Proyecto destacado', legal: 'Concepto independiente, no encargado por la marca', labels: ['Categoría', 'Mi papel', 'Tecnologías'] },
+  '': { live: 'Online', development: 'In development', concept: 'Concept', experimental: 'Experimental', year: 'Year', cta: 'View case', featured: 'Featured project', legal: 'Independent concept, not commissioned by the brand', labels: ['Category', 'My Role', 'Technologies'] },
+};
+const readCards = (page) => page.$$eval('.projects .card', (all) => all.map((c) => {
+  const q = (s) => c.querySelector(s), box = (s) => q(s).getBoundingClientRect(), text = (s) => q(s)?.textContent.trim();
+  const shown = (e) => e.checkVisibility({ opacityProperty: true }) && e.getBoundingClientRect().width > 1;
+  const order = ['.frame', 'h3', '.status', '.description', '.cta', '.specs', '.legal'].filter(q).map((s) => box(s));
+  return {
+    section: c.closest('section').id, number: text('.num'), links: [...c.querySelectorAll('a')].map((a) => a.href), state: text('.state'), year: text('.year'), featured: text('.featured'),
+    description: text('.description'), cta: text('.cta'), arrow: shown(q('.cta .arrow')), labels: [...c.querySelectorAll('dt')].filter(shown).map((e) => e.textContent), values: [...c.querySelectorAll('dd')].filter((e) => shown(e) && e.textContent.trim()).length,
+    legal: text('.legal'), overImage: q('.frame').textContent.trim(), stacked: order.every((b, i) => !i || b.top >= order[i - 1].bottom), x: box('.frame').x, width: box('.frame').width, height: box('.frame').height, top: box('.frame').top + scrollY, bottom: c.getBoundingClientRect().bottom + scrollY,
+    gap: box('h3').top - box('.frame').bottom, border: getComputedStyle(q('.frame'), '::after').border, specs: box('.specs').width,
+  };
+}));
+await check('Portada: siete tarjetas completas, con su estado, su año y su enlace, en los dos idiomas', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  for (const [lang, w] of Object.entries(words)) {
+    await page.goto(url(lang));
+    const found = await readCards(page);
+    assert.deepEqual(found.map((c) => [c.section, c.number]), [['work', '01'], ['work', '02'], ['work', '03'], ['work', '04'], ['lab', '05'], ['lab', '06'], ['lab', '07']]);
+    for (const [i, c] of found.entries()) {
+      const [slug, state, year] = cards[i];
+      assert.deepEqual(c.links, [url(`${lang}work/${slug}/`)], 'un solo enlace, al caso correcto');
+      assert.deepEqual([c.state, c.year, c.featured], [w[state], `${w.year} ${year}`, i ? undefined : w.featured]);
+      assert.deepEqual([c.cta, c.arrow, c.labels, c.values], [w.cta, true, w.labels, 3], slug);
+      assert.ok(c.description.length > 40, `${slug} sin descripción`);
+      assert.deepEqual([c.legal, c.overImage], [i < 2 ? w.legal : undefined, ''], `aviso de ${slug}`);
+      assert.ok(c.stacked, `${slug}: orden de lectura`);
+    }
+    assert.equal(new Set(found.map((c) => c.description)).size, 7);
+  }
+  await ctx.close();
+});
+await check('Portada: composición y espacios en escritorio, tableta y móvil', async () => {
+  // ancho: imagen-texto, entre filas, canalón
+  for (const [width, image, row, column] of [[390, 16, 72, 0], [768, 20, 88, 28], [1024, 22, 112, 44], [1440, 22, 112, 44], [1920, 22, 112, 44]]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(url('es/'));
+    await page.evaluate(() => document.fonts.ready);
+    const c = await readCards(page);
+    const near = (a, b, what) => assert.ok(Math.abs(a - b) < 0.6, `${width}px, ${what}: ${a} en vez de ${b}`);
+    const full = c[0].width;
+    for (const k of c) {
+      near(k.gap, image, `${k.number} imagen-texto`);
+      assert.equal(k.border, '1px solid rgba(0, 0, 0, 0.12)');
+      assert.ok(k.specs <= 640);
+    }
+    const rows = width < 600 ? [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6]] : [[0, 1], [1, 3], [4, 6]];
+    for (const [a, b] of rows) near(c[b].top - Math.max(...c.slice(a, b).map((k) => k.bottom)), row, `${c[a].number}→${c[b].number}`);
+    if (width < 600) { assert.ok(c.every((k) => k.width === full)); } else {
+      near(c[0].width / c[0].height, 21 / 9, 'proporción de 01');
+      for (const k of c.slice(1)) { near(k.width, (full - column) / 2, `${k.number} media columna`); near(k.width / k.height, 16 / 9, `proporción de ${k.number}`); }
+      near(c[2].x - c[1].x - c[1].width, column, 'canalón');
+      assert.deepEqual([c[3].x, c[6].x], [c[1].x, c[2].x], 'LIFE//SIM a la izquierda y Virtual HQ a la derecha');
+    }
+    await ctx.close();
+  }
+});
+await check('Fichas: captura antes del botón de demo y galería a todo el ancho', async () => {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
-  const states = ['En línea', 'En desarrollo', 'Concepto', 'Experimental'];
-  await page.goto(url('es/'));
-  const cards = await page.$$eval('.card', (all) => all.map((c) => ({ id: c.querySelector('a').pathname.split('/').at(-2), state: c.querySelector('.state .strong').textContent, year: c.querySelector('.state').textContent.slice(-4), stack: c.querySelector('.stack').lastChild.textContent.split(', ').length, rest: [...c.querySelectorAll('.category, .part')].every((e) => e.textContent.trim()), seal: c.querySelector('.seal')?.textContent })));
-  for (const c of cards) assert.ok(states.includes(c.state) && /^20\d\d$/.test(c.year) && c.stack >= 2 && c.stack <= 3 && c.rest, JSON.stringify(c));
-  assert.deepEqual(cards.filter((c) => c.seal === 'Concepto independiente, no encargado por la marca').map((c) => c.id), ['cold-culture', 'footdistrict']);
-  for (const { id } of cards) {
+  for (const [id] of cards) {
     await page.goto(url(`es/work/${id}/`));
     const r = await page.evaluate(() => ({ labels: [...document.querySelectorAll('.case > .actions a')].map((a) => a.firstChild.textContent.trim()), after: [...document.querySelectorAll('.case > .actions')].every((a) => a.previousElementSibling.matches('.case-cover')) }));
     assert.ok(r.after && r.labels.every((l) => ['Abrir demo', 'Ver código'].includes(l)), `${id} ${r.labels}`);
+    const narrow = await page.$$eval('.gallery > .full', (all) => all.filter((e) => e.offsetWidth !== e.parentElement.offsetWidth).length);
+    assert.equal(narrow, 0, `${id}: imagen grande de la galería a media columna`);
   }
   await ctx.close();
 });
@@ -102,6 +165,12 @@ if (process.argv.includes('--external')) {
 }
 
 // 3. Comportamiento
+// Estado de una tarjeta de la portada: la recibida o, sin ella, la que tiene el foco
+const motion = (a) => {
+  const css = (s) => getComputedStyle((a ?? document.activeElement).querySelector(s));
+  return { scale: css('.frame img').scale, arrow: css('.cta .arrow').translate, underline: !/(,|\/) ?0\)$/.test(css('.name').textDecorationColor), time: css('.frame img').transitionDuration.split(',')[0], cta: css('.cta').opacity };
+};
+const moved = { scale: '1.02', arrow: '4px -4px', underline: true, time: '0.3s', cta: '1' };
 const open = async (options = {}, path = '') => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
   const page = await ctx.newPage();
@@ -164,26 +233,49 @@ await Promise.all([
   check('Aparición al hacer scroll', async () => {
     const page = await open();
     const last = page.locator('.card .frame').last();
-    assert.equal(await page.locator('.caption').last().evaluate((e) => getComputedStyle(e.closest('.card')).opacity), '1');
+    assert.equal(await page.locator('.entry').last().evaluate((e) => getComputedStyle(e.closest('.card')).opacity), '1');
     assert.equal(await last.evaluate((e) => getComputedStyle(e).opacity), '0');
     await last.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1000);
     assert.equal(await last.evaluate((e) => getComputedStyle(e).opacity), '1');
   }),
-  check('Con movimiento reducido no hay animaciones', async () => {
+  check('Con movimiento reducido no hay animaciones, pero sí subrayado y foco', async () => {
     const page = await open({ reducedMotion: 'reduce' });
     assert.equal(await page.locator('.reveal').count(), 0);
-    assert.equal(await page.locator('.frame img').first().evaluate((e) => getComputedStyle(e).transitionDuration), '0s');
-  }),
-  check('Hover: zoom máximo 1.025 y flecha', async () => {
-    const page = await open();
-    const card = page.locator('.card a').first();
-    assert.equal(await card.locator('.arrow').evaluate((e) => getComputedStyle(e).opacity), '0');
+    const card = page.locator('.projects .card a').first();
     await card.hover();
-    await page.waitForTimeout(700);
-    const s = +(await card.locator('img').evaluate((e) => getComputedStyle(e).scale));
-    assert.ok(s > 1 && s <= 1.025, `escala ${s}`);
-    assert.equal(await card.locator('.arrow').evaluate((e) => getComputedStyle(e).opacity), '1');
+    await page.waitForTimeout(100);
+    assert.deepEqual(await card.evaluate(motion), { ...moved, scale: 'none', arrow: 'none', time: '0s' });
+  }),
+  check('Las siete tarjetas responden igual al ratón y al teclado', async () => {
+    const page = await open();
+    for (const card of await page.locator('.projects .card a').all()) {
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(400);
+      assert.deepEqual(await card.evaluate(motion), { scale: '1', arrow: '0px', underline: false, time: '0.3s', cta: '1' });
+      await card.hover();
+      await page.waitForTimeout(400);
+      assert.deepEqual(await card.evaluate(motion), moved);
+    }
+    await page.mouse.move(0, 0);
+    await page.locator('.hero .btn').last().focus();
+    for (let i = 0; i < 7; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(400);
+      assert.deepEqual(await page.evaluate(motion, null), moved, `tarjeta ${i + 1} con teclado`);
+      const o = await page.evaluate(() => { const c = getComputedStyle(document.activeElement); return [document.activeElement.closest('.card') !== null, c.outlineStyle, c.outlineWidth, c.outlineOffset]; });
+      assert.deepEqual(o, [true, 'solid', '2px', '8px']);
+    }
+  }),
+  check('Toda la tarjeta es táctil en móvil', async () => {
+    const page = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const dead = await page.evaluate(() => [...document.querySelectorAll('.projects .card')].flatMap((c) => ['.frame', '.name', '.description', '.cta', '.specs dd'].filter((s) => {
+      const e = c.querySelector(s); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect();
+      return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('a') !== c.querySelector('a');
+    })));
+    assert.deepEqual(dead, []);
+    await page.locator('.projects .description').nth(1).tap();
+    await page.waitForURL('**/work/footdistrict/');
   }),
   check('El vídeo no se descarga hasta pulsar play', async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });

@@ -42,6 +42,7 @@ proof:
 en:
   category: Interactive Simulation & Esports Experience
   short: Simulation design and visual direction
+  cardDescription: 'Esports career simulator with training, contracts, tournaments and seasons.'
   summary: 'An unofficial esports career simulator in the browser: training, contracts, tournaments and seasons that move on with or without you.'
   labels:
     overview: Project Overview
@@ -117,6 +118,7 @@ en:
 es:
   category: Simulación interactiva y experiencia esports
   short: Diseño de la simulación y dirección visual
+  cardDescription: 'Simulador de carrera en esports con entrenamientos, contratos, torneos y temporadas.'
   summary: 'Simulador no oficial de carrera esports en el navegador: entrenamiento, contratos, torneos y temporadas que avanzan contigo o sin ti.'
   labels:
     overview: Resumen del proyecto

@@ -23,6 +23,7 @@ technologies: [HTML, CSS, JavaScript, Sharp, Playwright]
 en:
   category: Digital Storytelling & Music Experience
   short: Concept, art direction and editing
+  cardDescription: 'Web concept to discover the artist’s story, listen to the music and prepare a booking.'
   summary: 'Independent website concept for Shakedablockkk, an artist from Pan Bendito, Madrid: one page to read the story, listen on Spotify and prepare a booking.'
   notice: 'Independent concept, not the artist’s official website. Real captures of the site, with the concert photo turned off until its use is authorised.'
   overview:
@@ -71,6 +72,7 @@ en:
 es:
   category: Narrativa digital y experiencia musical
   short: Concepto, dirección de arte y edición
+  cardDescription: 'Concepto web para conocer la historia del artista, escuchar su música y preparar una contratación.'
   summary: 'Concepto web independiente para Shakedablockkk, artista de Pan Bendito (Madrid): una página para conocer su historia, escuchar y preparar una contratación.'
   notice: 'Concepto independiente, no es la web oficial del artista. Capturas reales de la web, con la foto del concierto desactivada hasta tener autorización.'
   overview:
